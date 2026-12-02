@@ -11,7 +11,7 @@ robots: noindex
   <p class="note"><span class="n">—</span>Index</p>
   <div>
     <h2>The catalogue moved into the site itself</h2>
-    <p class="lede">What used to live on this page is now split across three pages that each explain
+    <p class="lede">What used to live on this page is now split across four pages that each explain
     their own family properly, rather than one long list.</p>
     <ul class="posture">
       <li><strong><a class="link" href="{{ '/brains/' | relative_url }}">Practice brains</a></strong> — one edition per jurisdiction, eight of them.</li>

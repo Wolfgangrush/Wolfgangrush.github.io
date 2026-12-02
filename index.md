@@ -107,8 +107,10 @@ description: Free, open-source legal software for practitioners in eight jurisdi
       or by anyone you ask to check, instead of taken on trust.</li>
 
       <li><strong>One exception, disclosed.</strong> The newsletter form sends your email address
-      to Buttondown, which delivers the issues. Nothing else on this website collects anything
-      from you, and every issue can be read without subscribing.</li>
+      to Buttondown, which delivers the issues. The Publisher collects nothing else from you on
+      this website (note that page stylesheets load fonts from Google Fonts and GitHub Pages
+      serves the files; see the Privacy Policy), and every issue can be read without
+      subscribing.</li>
     </ul>
 
     <p style="margin-top:1.6rem"><a class="link" href="{{ '/privacy/' | relative_url }}">Read the full Privacy Policy</a></p>

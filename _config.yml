@@ -17,6 +17,7 @@ exclude:
   - README.md
   - .gitignore
   - "*.py"
+  - audit-localtier.sh
 
 twitter:
   card: summary_large_image

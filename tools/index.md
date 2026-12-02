@@ -150,8 +150,7 @@ description: Single-purpose tools for practitioners — the pratipaksha opposing
       Apple notarisation. Until that clears, this is source you can read and run, not a download.</p>
 
       <p class="juris-links">
-        <a class="btn btn-primary" href="https://github.com/Wolfgangrush/samanvaya/releases/latest">Download for macOS</a>
-        <a class="btn btn-ghost" href="https://github.com/Wolfgangrush/samanvaya">Read the source</a>
+        <a class="btn btn-primary" href="https://github.com/Wolfgangrush/samanvaya">Read the source</a>
       </p>
     </div>
   </div>
@@ -354,10 +353,13 @@ dpdp-check</code></pre>
       attaches the judgment or order link where it can find one, and sends you a short digest
       written for a practitioner rather than a general reader.</p>
 
-      <p class="tool-meta"><strong>Stated plainly:</strong> unlike everything else on this page, this
-      one <strong>is not local and is not offline</strong>. It fetches from the open web and uses a
-      language model to summarise. It handles published news, not your files — but it is the one tool
-      here that does not run on your own machine, and it should not be described as if it did.</p>
+      <p class="tool-meta"><strong>Stated plainly:</strong> unlike the strictly offline tools on
+      this page, this one is <strong>server-hosted and continuously online</strong> — it fetches from
+      the open web and uses a language model to summarise. It handles published news, not your files,
+      and is hosted as a bot rather than running locally on demand. (Several local CLI or agent tools
+      here — the pseudonymisation gateway, Citation-Parser's bot intake, repofacts, pratipaksha and
+      Vidhi Likhit — also make outbound API or AI-provider calls; each tool entry and the
+      <a class="link" href="{{ '/privacy/' | relative_url }}">Privacy Policy</a> state what leaves.)</p>
 
       <p class="small muted">Built with the help of Sidinsights — credited in the repository, and
       credited here.</p>
@@ -630,7 +632,7 @@ asthir</code></pre>
       property, company, labour, tax, IP and data, and the rest. The section is retrieved first and every answer is
       grounded in it. An examiner quizzes you with spaced revision, a scrutineer checks every case citation against
       Indian Kanoon before it reaches you, and your notes and revision deck stay on your own machine. Ask the way you
-      would ask a senior: <code>learn CPC</code>, <code>section 65B</code>, in English or in Hindi.</p>
+      would ask a senior: <code>learn CPC</code>, <code>section 63 BSA</code> (which replaced section 65B of the Indian Evidence Act), in English or in Hindi.</p>
 
       <p class="tool-meta"><strong>The honest limits.</strong> It is a study aid. It is not a lawyer and not legal
       advice, and the text should be checked at <a class="link" href="https://www.indiacode.nic.in/">India Code</a>

@@ -50,8 +50,9 @@ description: A weekly brief on Indian data-protection and AI-governance law — 
       <strong>What happens to that address.</strong> It goes to Buttondown, the service that sends
       this newsletter, and it is used for one thing — sending you the issues. It is not sold, not
       shared, and not used to contact you about anything else. One-click unsubscribe is in every
-      issue. This form is the only place on this entire website where anything is collected from you;
-      see the <a class="link" href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>. Prefer to
+      issue. Aside from third-party hosting and Google Fonts requests described in the
+      <a class="link" href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>, this form is the
+      only place on this website where anything is collected from you. Prefer to
       give nothing at all? Bookmark the
       <a class="link" href="https://buttondown.com/the_desk/archive/">archive</a> and read it there.
     </p>

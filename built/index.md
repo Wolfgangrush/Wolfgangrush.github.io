@@ -50,16 +50,18 @@ description: Everything built so far, named — the practice brains and tools an
 <div class="mg">
   <p class="note"><span class="n">02</span>Public — single-purpose tools</p>
   <div>
-    <h2>Fifteen tools, sixteen repositories</h2>
-    <p>Each does exactly one job and runs on your own machine. Described in full on the
-    <a class="link" href="{{ '/tools/' | relative_url }}">tools</a> page.</p>
+    <h2>Eleven tools, twelve repositories</h2>
+    <p>Each does exactly one job and runs on your own machine. Four more tools from the
+    <a class="link" href="{{ '/tools/' | relative_url }}">tools</a> page (<code>nyaya-check</code>,
+    <code>pramaan</code>, <code>pratipaksha</code> and <code>asthir</code>) appear in Section 05
+    below — fifteen tools and sixteen repositories across both tables.</p>
     <div class="table-scroll">
     <table>
       <thead><tr><th>Tool</th><th>Repository</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td>NAKASHA</td><td><a class="link ext" href="https://github.com/Wolfgangrush/nakasha"><code>nakasha</code></a></td><td>Pulls your own matters out of the daily court board</td></tr>
         <tr><td>Circulation Builder</td><td><a class="link ext" href="https://github.com/Wolfgangrush/circulation-builder"><code>circulation-builder</code></a></td><td>Prepares a one-page Bombay High Court circulation slip</td></tr>
-        <tr><td>samanvaya</td><td><a class="link ext" href="https://github.com/Wolfgangrush/samanvaya"><code>samanvaya</code></a></td><td>Offline privacy conformance across six regimes</td></tr>
+        <tr><td>samanvaya</td><td><a class="link ext" href="https://github.com/Wolfgangrush/samanvaya"><code>samanvaya</code></a></td><td>Offline privacy conformance across four regimes</td></tr>
         <tr><td>Multi-script OCR</td><td><a class="link ext" href="https://github.com/Wolfgangrush/multi-script-pdf-ocr"><code>multi-script-pdf-ocr</code></a></td><td>Offline OCR for Devanagari and mixed-script PDFs — saved file is searchable</td></tr>
         <tr><td>Pseudonymisation gateway</td><td><a class="link ext" href="https://github.com/Wolfgangrush/pseudonymisation-gateway"><code>pseudonymisation-gateway</code></a></td><td>Jurisdiction-aware PII middleware for cloud LLMs</td></tr>
         <tr><td>DPDP as code</td><td><a class="link ext" href="https://github.com/Wolfgangrush/dpdp-law-to-code"><code>dpdp-law-to-code</code></a></td><td>DPDP Act 2023 sections 5–16 as runnable Python</td></tr>
@@ -139,7 +141,9 @@ description: Everything built so far, named — the practice brains and tools an
     amendments, and cite the section itself. The institution gets its own seats over one shared
     corpus rather than every student assembling their own.</p>
 
-    <p>Three editions, each a separate repository over that one corpus:</p>
+    <p>The public solo classroom repository linked on the <a class="link" href="{{ '/tools/#vidhi-likhit' | relative_url }}">tools page</a> is
+    <a class="link ext" href="https://github.com/Wolfgangrush/Vidhi_likhit-Solo_edition"><code>Vidhi_likhit-Solo_edition</code></a>
+    (free and downloadable). Alongside it sit three closed repositories over the same corpus:</p>
     <div class="table-scroll">
     <table>
       <thead><tr><th>Edition</th><th>Repository</th><th>For</th></tr></thead>
@@ -219,7 +223,8 @@ description: Everything built so far, named — the practice brains and tools an
       <thead><tr><th>Tier</th><th>Repositories</th><th>Status</th></tr></thead>
       <tbody>
         <tr><td>Public — practice brains</td><td>8</td><td>free, MIT, linked above</td></tr>
-        <tr><td>Public — single-purpose tools</td><td>14</td><td>free, MIT / Apache-2.0, linked above</td></tr>
+        <tr><td>Public — single-purpose tools</td><td>12</td><td>free, MIT / Apache-2.0, linked above</td></tr>
+        <tr><td>Public — Vidhi Likhit (Solo classroom)</td><td>1</td><td>free, linked on tools page</td></tr>
         <tr><td>Private — enterprise practice brains</td><td>7</td><td>closed; named above</td></tr>
         <tr><td>Private — in-house and company builds</td><td>4</td><td>closed; named above</td></tr>
         <tr><td>Private — Vidhi Likhit editions</td><td>3</td><td>closed; named above</td></tr>

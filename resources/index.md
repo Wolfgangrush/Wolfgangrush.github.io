@@ -248,8 +248,9 @@ description: Free, downloadable practitioner documents from wolfgang_rush. No em
     </div>
 
     <p class="muted small" style="margin-top:1.6rem">
-      Every download here is a static file. Opening this page sets no cookie; clicking a link sends one
-      request to GitHub Pages for the file and nothing else. See the
+      Every download here is a static file. Opening this page sets no cookie (though the site
+      stylesheet loads fonts from Google Fonts); clicking a link requests the PDF file from GitHub
+      Pages. See the
       <a class="link" href="{{ '/privacy/' | relative_url }}">Privacy Policy</a> for the full
       posture.
     </p>
