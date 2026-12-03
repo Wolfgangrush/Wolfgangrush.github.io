@@ -63,6 +63,24 @@ offline and ship with **no network entitlement at all**. Such a tool cannot reac
 internet even if its code asked to, because the operating system will refuse. Where that
 is true, it is stated, and it can be verified in about ten seconds (see Section 6).
 
+This **does not apply equally to the other single-purpose tools**. Tools such as
+**Circulation Builder**, **samanvaya**, **Multi-Script PDF OCR**, **dpdp-law-to-code**,
+**chof-calc**, **chof-kernel**, **pramaan** and **nyaya-check** run locally without
+outbound calls. By contrast, several single-purpose tools run locally (or on a bot host you
+operate) using your own API keys or configuration and do make outbound requests:
+- **Pseudonymisation Gateway**: middleware that forwards pseudonymised prompts to your
+  configured cloud LLM provider.
+- **Legal Citation Manager (`Citation-Parser`)**: stores citations locally in SQLite, while
+  its bot intake receives judgment PDFs you send via your own Telegram bot.
+- **News digest bot (`telegram_news_bot`)**: a server-side bot that fetches public legal news
+  and judgments from the open web and calls a language model to summarise them.
+- **`repofacts`**: a local CLI that queries the GitHub API for repository metadata.
+- **`pratipaksha`**: runs as a Claude Code agent, sending the reviewed draft to your
+  configured Claude model and looking up cases during a run.
+- **Vidhi Likhit**: stores bare acts and your revision notes locally, while sending your
+  question and retrieved statute text to your chosen AI provider (Gemini, Claude, Codex or
+  opencode) and checking citations against Indian Kanoon.
+
 The **practice brains** are different, and this is the part that matters most.
 
 ### 4.1 Your files stay on your machine
@@ -127,9 +145,14 @@ be a professional judgment about the material in front of you, not a pricing dec
 This website is served as static files by GitHub Pages. The Publisher runs no analytics on
 it, sets no advertising or tracking cookies, and operates no logging of its own. GitHub, as
 the host, may keep ordinary server-level request logs; that is GitHub's processing under
-GitHub's own privacy statement, not the Publisher's.
+GitHub's own privacy statement, not the Publisher's. The site stylesheet also loads the
+Newsreader and IBM Plex Sans Condensed fonts from **Google Fonts** (`fonts.googleapis.com`
+and `fonts.gstatic.com`) on every page load, which causes your browser to transmit standard
+request metadata (including your IP address, User-Agent, and Referer) to Google under
+Google's own privacy policy.
 
-**The one place this website collects anything from you** is the newsletter subscription
+**Outside those host and font requests, the one place this website collects anything from
+you** is the newsletter subscription
 form on the [newsletter page]({{ '/newsletter/' | relative_url }}). If you use it, your
 email address is submitted to **Buttondown**, the service that delivers the newsletter, and
 is processed there under Buttondown's own privacy policy. That address is used for one
