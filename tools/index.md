@@ -308,7 +308,7 @@ dpdp-check</code></pre>
       clause reaches which kind of tool.</p>
 
       <p class="tool-meta"><strong>Status.</strong> The regulations remain <strong>draft and
-      unnotified</strong>; the consultation closed on 20 June 2026. This is a reading of a draft, and
+      unnotified</strong>; the consultation closed on 15 July 2026, after the Supreme Court extended the original 20 June deadline by a notice of 16 June 2026. This is a reading of a draft, and
       it says so.</p>
 
       <p class="juris-links">

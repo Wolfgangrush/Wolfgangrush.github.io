@@ -9,13 +9,13 @@ description: Everything built so far, named — the practice brains and tools an
   <p class="note"><span class="n">00</span>Why this page exists</p>
   <div>
     <h2>Work that nobody can see may as well not exist</h2>
-    <p class="lede">Five months of building, most of it invisible. This page is the whole of it, in
+    <p class="lede">Building since April 2026, most of it invisible. This page is the whole of it, in
     one place — what is public and downloadable, and what is private and only described.</p>
     <p>The public tier is on this site already, with download links and source. The private tier is
     named and explained but not linked, because those repositories are closed. That is deliberate:
     you can see the shape of what exists without me pretending it is available.</p>
     <p class="small muted">Every repository named on this page was checked against the live GitHub
-    listing on 25 August 2026. If a name here does not resolve, that is a defect in this page.</p>
+    listing on 6 December 2026. If a name here does not resolve, that is a defect in this page.</p>
   </div>
 </div>
 </section>
@@ -213,9 +213,39 @@ description: Everything built so far, named — the practice brains and tools an
 </div>
 </section>
 
+<section class="section reveal" id="ai-bills">
+<div class="mg">
+  <p class="note"><span class="n">07</span>Public — model AI Bills</p>
+  <div>
+    <h2>Three model Bills and a Memorandum of Justification</h2>
+    <p class="lede">A citizen's draft, version 0.4.2: three model Bills on artificial intelligence
+    for India, and a Memorandum that explains why the Bills are needed and where their provisions
+    come from.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Document</th><th>Pages</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Bill A</td><td>187</td><td>The Artificial Intelligence (Governance, Safety and Remedies) Bill, 2026. A model Central Bill.</td></tr>
+        <tr><td>Bill B</td><td>97</td><td>The Artificial Intelligence in Elections, Policing and Public Services (Model State) Bill, 2026. Worked for Maharashtra.</td></tr>
+        <tr><td>Bill C</td><td>84</td><td>The Artificial Intelligence (Autonomous Weapon Systems) Bill, 2026. A model Central Bill.</td></tr>
+        <tr><td>Memorandum D</td><td>129</td><td>The Memorandum of Justification to the three Bills.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The First Schedule to Bill C sets out the method, from the dissertation described in
+    Section 06, for working out how much human control a weapon system needs before it may be used.
+    The PDFs, their Markdown sources and Annexure E (Sources and Credits) are in
+    <a class="link ext" href="https://github.com/Wolfgangrush/india-ai-model-bills"><code>india-ai-model-bills</code></a>,
+    licensed CC BY 4.0.</p>
+    <p class="small muted">None of these Bills has been introduced in Parliament or in any State
+    Legislature. None is a law, and none is a Government document.</p>
+  </div>
+</div>
+</section>
+
 <section class="section reveal">
 <div class="mg">
-  <p class="note"><span class="n">07</span>The count</p>
+  <p class="note"><span class="n">08</span>The count</p>
   <div>
     <h2>Where it stands</h2>
     <div class="table-scroll">
@@ -230,10 +260,11 @@ description: Everything built so far, named — the practice brains and tools an
         <tr><td>Private — Vidhi Likhit editions</td><td>3</td><td>closed; named above</td></tr>
         <tr><td>Public — practitioner engines</td><td>5</td><td>free, MIT, linked above</td></tr>
         <tr><td>Private — human-oversight architecture</td><td>18</td><td>closed; described, not named</td></tr>
+        <tr><td>Public — model AI Bills</td><td>1</td><td>free, CC BY 4.0, linked above</td></tr>
       </tbody>
     </table>
     </div>
-    <p class="small muted">Checked against the live repository listing on 25 August 2026. This page
+    <p class="small muted">Checked against the live repository listing on 6 December 2026; the human-oversight count is as at 25 August 2026. This page
     describes the practice software; it is not an inventory of every repository I have published.</p>
 
     <p>All of it was built alongside a practice — between boards, after court, and on the Sundays

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: wolfgang_rush
-description: Free, open-source legal software for practitioners in eight jurisdictions, single-purpose practice tools, and a weekly brief on Indian data-protection and AI-governance law. Nothing runs on the Publisher's servers.
+description: Free, open-source legal software for practitioners in eight jurisdictions, single-purpose practice tools, and a brief every two months on Indian data-protection and AI-governance law. Nothing runs on the Publisher's servers.
 ---
 
 {% assign latest = site.data.newsletters | first %}
@@ -10,13 +10,14 @@ description: Free, open-source legal software for practitioners in eight jurisdi
 <div class="mg">
   <p class="note"><span class="n">01</span>What lives here</p>
   <div>
-    <h2>Three things</h2>
+    <h2>Four things</h2>
     <p class="lede">A <strong>practice brain</strong> is a prefrontal cortex for your practice — the
     part that holds everything so you do not have to. Every matter, every party, every date, every
     note, kept in one place on your own computer and still there when you come back to it. There is
     one edition per jurisdiction. Alongside them, a handful of <strong>tools</strong> that each do
-    exactly one job, and a weekly <strong>newsletter</strong> on Indian data-protection and
-    AI-governance law.</p>
+    exactly one job, a <strong>newsletter</strong> on Indian data-protection and AI-governance
+    law that comes every two months, and the <strong>model AI Bills</strong> for India — a
+    citizen's draft, not law.</p>
 
     <div class="doors">
       <a class="door" href="{{ '/brains/' | relative_url }}">
@@ -39,12 +40,21 @@ description: Free, open-source legal software for practitioners in eight jurisdi
       </a>
 
       <a class="door" href="{{ '/newsletter/' | relative_url }}">
-        <span class="door-eyebrow">Weekly · no paywall</span>
+        <span class="door-eyebrow">Every two months · no paywall</span>
         <span class="door-title">The India Data &amp; AI Governance Desk</span>
         <span class="door-body">A short brief on the DPDP Act and its Rules, the Data Protection
         Board, and India's AI regulation — read against what is moving globally. No paywall, and
         every date checked against at least two sources.</span>
         <span class="door-cta">Read the newsletter →</span>
+      </a>
+
+      <a class="door" href="{{ '/built/#ai-bills' | relative_url }}">
+        <span class="door-eyebrow">Three model Bills · a citizen's draft</span>
+        <span class="door-title">Model AI Bills</span>
+        <span class="door-body">Three model Bills for India — governance and safety, elections and
+        policing, and autonomous weapons — with a Memorandum of Justification. A citizen's draft:
+        none is a law, and none has been introduced in Parliament or any State Legislature.</span>
+        <span class="door-cta">Read the Bills →</span>
       </a>
     </div>
   </div>
