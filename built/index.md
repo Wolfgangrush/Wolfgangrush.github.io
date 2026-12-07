@@ -267,6 +267,9 @@ description: Everything built so far, named — the practice brains and tools an
     <p class="small muted">Checked against the live repository listing on 6 December 2026; the human-oversight count is as at 25 August 2026. This page
     describes the practice software; it is not an inventory of every repository I have published.</p>
 
+    <p class="small muted">Every public repository on this account was reviewed from 1 to 5 December
+    2026, and fixes were pushed in waves from 3 to 5 December 2026; the review is still going on.</p>
+
     <p>All of it was built alongside a practice — between boards, after court, and on the Sundays
     that were free. None of it has been sold. It exists because a solo practitioner has no back
     office, and building one turned out to be the only way to get one.</p>
