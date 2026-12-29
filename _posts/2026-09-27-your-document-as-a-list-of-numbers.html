@@ -1,0 +1,253 @@
+---
+title: "Your document, as a list of numbers."
+description: "An AI product cuts your document into pieces and turns each piece into numbers. Is a list of numbers still personal data?"
+---
+<p><em>The Primer, Part 4. First sent by email on 27 September 2026. The law and the vendors&rsquo; pages are as read then.</em></p>
+<p><strong>Correction, December 2026:</strong> the duties under India&rsquo;s Digital Personal Data Protection Act described here start only in May 2027. One corrected paper for Parts 4 and 5 will be on this site on 5 January 2027.</p>
+<p><em>When a product "reads" your documents, it cuts them into pieces, turns each piece into a list of numbers, and keeps both. This issue explains what those numbers are, how long they are kept, and whether the law still sees a person in them.</em></p>
+<p><strong>Where we've been</strong></p>
+<ul>
+<li><strong>Part 1 — It predicts the next word. That is the whole machine.</strong> A language model guesses the next word, then does it again. There is no step in that loop where it consults a source. → <a href="https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/">https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/</a></li>
+<li><strong>Part 2 — Where your draft actually goes.</strong> Which account you were logged into decides whether your text is used for training, and whether any processor relationship exists at all. → <a href="https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/">https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/</a></li>
+<li><strong>Part 3 — What "delete" actually deletes.</strong> The conversation, the product's notes about you, and your files are separate records, each with its own delete button. → <a href="https://buttondown.com/the_desk/archive/what-delete-actually-deletes/">https://buttondown.com/the_desk/archive/what-delete-actually-deletes/</a></li>
+</ul>
+<p><strong>This issue assumes you know nothing about how these systems work.</strong> Every term is explained before it is used.</p>
+<hr />
+<h2>Start here</h2>
+<p>You have a forty-page bundle: a contract, a chain of emails, two notices. You upload it to an AI product and ask a plain question: <em>what did the other side say about the delivery date?</em></p>
+<p>The answer comes back with the right passage. It is from page thirty-one, and page thirty-one does not use the words "delivery date". It says the goods would arrive <em>"in the first week after the monsoon closure lifts."</em></p>
+<p><strong>How did it find a passage that shares none of your words?</strong></p>
+<p>It did not read the forty pages the way you would. Before you asked anything, the product had cut the bundle into short pieces and turned each piece into a long list of numbers. When you asked your question, it turned your question into a list of numbers too, and looked for the pieces whose numbers sat closest to yours.</p>
+<p><strong>That list of numbers is called an <em>embedding</em>.</strong> This issue is about what it is, where it is kept, how long it is kept after you delete the file, and whether a list of numbers made from your client's documents is still your client's personal data.</p>
+<p>The last question is the one lawyers will be asked. There is a document everyone cites to answer it, and it turns out to be about something else. That comes near the end.</p>
+<hr />
+<h2>What Part 3 left open</h2>
+<p>Part 3 listed the places a product keeps what you give it. The third was <em>search across your past chats</em>, the fourth <em>files and connected apps</em>, and it defined <strong>retrieval</strong> in one line: search a store of material, pick out what looks relevant, paste it into the window. It promised that how that search actually works would come later. This is later.</p>
+<p>Two terms carry over from the earlier parts.</p>
+<p><strong>THE MODEL</strong> is the next-word predictor from Part 1. It keeps nothing between turns.</p>
+<p><strong>THE CONTEXT WINDOW</strong> is the text the model is given for a single reply, and the only thing it can see. Part 3 showed that the window is finite, and that the longer it gets, the less reliably the model uses what is in it.</p>
+<p>That finite window is the whole reason retrieval exists. Anthropic's engineering team puts the line at roughly five hundred pages: <em>"If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt that you give the model, with no need for RAG or similar methods."</em> (A <strong>token</strong> is a word or a piece of a word. OpenAI's own pricing example assumes about 800 tokens to a page.)</p>
+<p>Beyond that, the product has to choose which few passages the model will see. Claude's help centre describes projects on its paid plans switching over automatically: <em>"When your project knowledge approaches the context window limit, Claude will automatically enable RAG mode"</em>. It adds that Claude then <em>"intelligently searches and retrieves only the most relevant information needed to answer your questions."</em></p>
+<p><strong>Only the most relevant information.</strong> Keep those words in mind. They mean the model answers from the passages the search picked, not from the whole document.</p>
+<hr />
+<h2>Four new terms, in the order the machine uses them</h2>
+<h3>1. The chunk</h3>
+<p>The product first cuts your document into pieces. The trade word is <strong>chunk</strong>. OpenAI's default is stated exactly: <em>"every file is indexed by being split up into 800-token chunks, with 400-token overlap between consecutive chunks."</em> That is roughly a page at a time, each piece overlapping half of the one before it so that no sentence is cut off at a seam.</p>
+<h3>2. The embedding</h3>
+<p>Each chunk is then handed to a second, specialised model, an <strong>embedding model</strong>, which turns it into numbers.</p>
+<blockquote>
+<p>"An embedding is a vector (list) of floating point numbers. The distance between two vectors measures their relatedness. Small distances suggest high relatedness and large distances suggest low relatedness."<br />
+— OpenAI, <em>Vector embeddings</em></p>
+</blockquote>
+<p>"Vector" is just the mathematical word for an ordered list of numbers. The list is long. OpenAI's smaller model produces, by default, 1,536 numbers for every chunk. Google describes the same step in terms a lawyer will want to underline: its embedding model <em>"is only intended to transform the format of your input data into a numerical representation."</em></p>
+<p><strong>Transform the format.</strong> Google sets this against <em>"generative AI models that create new content"</em>. On the vendor's own description, an embedding creates nothing new. It is a representation of your text, in another format.</p>
+<p>The numbers are not random. They are arranged so that pieces of text that <em>mean</em> similar things end up with similar numbers. Anthropic's documentation: <em>"Text embeddings are numerical representations of text that enable measuring semantic similarity."</em> ("Semantic" means "to do with meaning".)</p>
+<h3>3. The vector store</h3>
+<p>The numbers have to be kept somewhere, so that they can be searched every time you ask a question. That place is called a <strong>vector store</strong>, or vector database. OpenAI calls its vector stores <em>"indices for your data"</em>: the index at the back of a book, rebuilt so that it can be searched by meaning.</p>
+<blockquote>
+<p>"When you add a file to a vector store it will be automatically chunked, embedded, and indexed."<br />
+— OpenAI, <em>Retrieval</em></p>
+</blockquote>
+<p><strong>Here is the fact most explanations skip. The store does not keep the numbers alone. It keeps your words next to them.</strong> OpenAI's pricing for its vector stores is charged on <em>"the size of parsed chunks and their corresponding embeddings"</em>, which means the chunks of text and their numbers, stored together. A search returns <em>"the relevant chunks, similarity scores, and file of origin."</em> Germany's data protection authorities, describing the same design, say the vectors <em>"wurden zusammen mit den Chunks in der Vektordatenbank gespeichert"</em>, that is, <em>stored together with the chunks in the vector database</em>.</p>
+<p>So a store built this way, having "read" your forty pages, holds the forty pages again: cut into overlapping pieces, each piece filed next to its list of numbers.</p>
+<h3>4. Semantic search</h3>
+<p>Now the search itself. Your question goes through the same embedding model and becomes a list of numbers. The store looks for the chunks whose numbers are closest to it, and those chunks are pasted into the model's context window alongside your question.</p>
+<p>OpenAI gives a small example of why this beats looking for matching words. The question is <em>"When did we go to the moon?"</em></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Passage</th>
+<th>Shares your words</th>
+<th>Close in meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The first lunar landing occurred in July of 1969."</td>
+<td>0%</td>
+<td>65%</td>
+</tr>
+<tr>
+<td>"When I ate the moon cake, it was delicious."</td>
+<td>40%</td>
+<td>28%</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(OpenAI's figures: word overlap measured by "intersection over union"; meaning measured by "cosine similarity" between the two lists of numbers.)</em> In OpenAI's words: <em>"Notice how the most relevant result contains none of the words in the search query."</em></p>
+<p>That is your page thirty-one. The monsoon sentence shares none of your words and sits close to your question in meaning.</p>
+<hr />
+<h2>One question, start to finish</h2>
+<p>Put the four terms together and this is what happens, in the order the vendors describe it. Anthropic's engineering team lays out the preparation as three steps:</p>
+<blockquote>
+<p>"Break down the knowledge base (the “corpus” of documents) into smaller chunks of text, usually no more than a few hundred tokens;<br />
+Use an embedding model to convert these chunks into vector embeddings that encode meaning;<br />
+Store these embeddings in a vector database that allows for searching by semantic similarity."<br />
+— Anthropic, <em>Introducing Contextual Retrieval</em></p>
+</blockquote>
+<p>and then the moment you ask:</p>
+<blockquote>
+<p>"At runtime, when a user inputs a query to the model, the vector database is used to find the most relevant chunks based on semantic similarity to the query. Then, the most relevant chunks are added to the prompt sent to the generative model."</p>
+</blockquote>
+<p>In order:</p>
+<ol type="1">
+<li><strong>You upload.</strong> The product receives the file.</li>
+<li><strong>It cuts.</strong> The file becomes overlapping chunks, roughly a page each.</li>
+<li><strong>It converts.</strong> Each chunk becomes a list of numbers.</li>
+<li><strong>It files.</strong> Numbers and chunks go into the store, together, and stay there until someone deletes them.</li>
+<li><strong>You ask.</strong> Your question becomes a list of numbers.</li>
+<li><strong>It matches.</strong> The store returns the chunks nearest your question.</li>
+<li><strong>It pastes.</strong> Those chunks, and only those, go into the context window with your question.</li>
+<li><strong>The model answers</strong>, from what was pasted.</li>
+</ol>
+<p>Steps 2 to 4 happen once, when the document goes in. Steps 5 to 8 happen every time you ask. <strong>The model never sees the store. It sees only what step 6 picked.</strong></p>
+<p><em>(The PDF edition of this issue draws these eight steps as a diagram — link at the end.)</em></p>
+<hr />
+<h2>Two consequences for how you use it</h2>
+<p><strong>One — it can miss the exact thing you asked for.</strong> Search by meaning is good at paraphrase and weak at precise strings. Anthropic's engineers say so plainly: <em>"While embedding models excel at capturing semantic relationships, they can miss crucial exact matches."</em> The older word-matching technique they pair it with is <em>"particularly effective for queries that include unique identifiers or technical terms."</em></p>
+<p>For a lawyer, the unique identifiers are the things that matter most: a section number, a clause number, an exhibit mark, a case citation, a date. A search that is looking for <em>meaning</em> can pass over "clause 14.3(b)" for a chunk that merely talks about termination in general. <strong>When the exact words matter, ask with the exact words, and then check the passage it relied on.</strong></p>
+<p><strong>Two — if the search did not pick it, the model never saw it.</strong> The answer is written from the chunks placed in the window at step 7. If the decisive paragraph was not among them, the model did not weigh it and then reject it. It never had it. A confident answer that ignores page thirty-one may simply be an answer that was never shown page thirty-one. Nothing on the screen will tell you which chunks were used unless the product shows its sources, so <strong>where it shows them, read them</strong>.</p>
+<p>The European Data Protection Supervisor, which oversees the EU's own institutions, raises the law-firm case directly. In its note on retrieval, it warns that if a firm uses such a system <em>"to assist lawyers by retrieving case law, statutes and precedents, the retrieval of outdated or incorrect precedents could result in legal advice that suggests a less stringent strategy than is necessary."</em></p>
+<hr />
+<h2>Where the numbers live, and for how long</h2>
+<p>Part 3 was about the gap between deleting a conversation and deleting what the product learned from it. The index opens a second gap of the same kind, between deleting a file and deleting what was built from it.</p>
+<p><strong>Google's developer documentation states it in one line:</strong></p>
+<blockquote>
+<p>"There is no Time To Live (TTL) for embeddings; they persist until manually deleted, or when the model is deprecated. Files, however, are deleted after 48 hours."<br />
+— Google, Gemini API, <em>File search</em></p>
+</blockquote>
+<p>And again, more fully: <em>"While raw files uploaded through the File API are deleted after 48 hours, the data imported into a File Search store is stored indefinitely until you manually delete it."</em></p>
+<p><strong>On Google's developer platform, the file goes in two days. What was built from it stays until someone deletes it.</strong></p>
+<p>OpenAI's platform documentation sets out the same split in a table. Making an embedding and keeping one are listed as different things:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>OpenAI platform, per its <em>Data controls</em> table</th>
+<th>Kept as "application state"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Making an embedding (<code>/v1/embeddings</code>)</td>
+<td>"None"</td>
+</tr>
+<tr>
+<td>A vector store (<code>/v1/vector_stores</code>)</td>
+<td>"Until deleted"</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(The same table lists a separate 30 days of "abuse monitoring retention" for both.)</em></p>
+<p>The same page adds, of vector stores and related objects: <em>"Objects that are not deleted via the API or dashboard are retained indefinitely."</em> Vector stores are also not eligible for OpenAI's "Zero Data Retention" arrangement. OpenAI does offer a clock: a store can be set to expire, and <em>"once a vector store expires, all associated vector_store.file objects will be deleted."</em> But someone has to set it.</p>
+<p>Deletion is not instant either. <em>"Removing files from a vector store is eventually consistent, and search results may still include content from a removed file for a short period."</em> And a deleted store is not gone at once: OpenAI says such objects are <em>"deleted from our servers 30 days after you delete them via the API or the dashboard."</em></p>
+<p><strong>What the consumer pages say, and what they do not.</strong> On the consumer side, OpenAI's help pages describe what happens to your <em>files</em> and <em>projects</em>. Files in a chat are kept <em>"up to the retention period of the corresponding chat"</em>. Deleting a project <em>"permanently removes its chats and instructions, along with files stored only in the project. Files saved separately in Library are not deleted."</em> None of the consumer help pages read for this issue, OpenAI's or Anthropic's, describes the search index as a separate record, and none uses the word "embedding". What they build behind the file, and how that is deleted, is not something those pages explain.</p>
+<p><strong>These pages change. Check them before relying on them.</strong> Every quotation above was read first-hand on 22 September 2026, and checked again on 27 September 2026, the day this issue went out. The page dates are listed under <em>Sources, as read</em> at the end of this issue.</p>
+<hr />
+<h2>Can the numbers be turned back into the words?</h2>
+<p>This is where the legal question begins. If a list of numbers were a one-way street, so that nobody could get the text back out of it, there would be a decent argument that the numbers on their own tell you nothing about anyone.</p>
+<p>In 2023 a team at Cornell tested exactly that, and published the result:</p>
+<blockquote>
+<p>"…a multi-step method that iteratively corrects and re-embeds text is able to recover 92% of 32-token text inputs exactly."<br />
+— John X. Morris, Volodymyr Kuleshov, Vitaly Shmatikov and Alexander M. Rush, <em>Text Embeddings Reveal (Almost) As Much As Text</em> (EMNLP 2023)</p>
+</blockquote>
+<p>Thirty-two tokens is a sentence or two. On a set of hospital clinical notes, with realistic stand-in names in place of the real ones, the same method <em>"is able to recover 94% of first names, 95% of last names, and 89% of full names."</em> The authors' conclusion is that <em>"embeddings should be treated with the same precautions as raw data."</em></p>
+<p>Read that result with its conditions, because they matter to the legal analysis:</p>
+<ul>
+<li><strong>It was short text.</strong> The 92% figure is for passages of 32 tokens. The authors note that their model <em>"has more trouble exactly recovering longer texts, but still is able to get many of the words."</em></li>
+<li><strong>The attacker needed two things:</strong> the numbers, <em>and</em> the ability to send text to the same embedding model and get its numbers back.</li>
+<li><strong>The headline figures come from an open research model.</strong> The 92%, and the names from the clinical notes, were recovered from GTR-base (2021). Against OpenAI's commercial model, text-embedding-ada-002, the same method recovered 61% of 32-token passages exactly, and 8% of passages up to 128 tokens long. OpenAI now lists that model behind its newer "-3" models. Newer models have not been shown to be safe; this paper simply did not test them.</li>
+<li><strong>It is research, not a ruling.</strong> No court or regulator has adopted its figures.</li>
+</ul>
+<p>The authors say why they ran it. Businesses increasingly send their embeddings to specialised outside database services, in which <em>"the data owner only sends embeddings of text data … to the third party service, and never the text itself."</em> <strong>The comfort in "we only share the vectors, never the text" is exactly what this study tested.</strong></p>
+<hr />
+<h2>Where the law grips</h2>
+<p>Each regime below asks, in its own words, one question: <em>can someone be identified from this, or through it?</em> The answer for an embedding depends on who is holding it, what they are holding it with, and which statute is asking.</p>
+<h3>Europe: identifiable by anyone with the means</h3>
+<blockquote>
+<p>"‘personal data’ means any information relating to an identified or identifiable natural person… an identifiable natural person is one who can be identified, directly or indirectly…"<br />
+— Article 4(1), GDPR</p>
+</blockquote>
+<p>Recital 26 tells you how to decide whether someone is identifiable: <em>"account should be taken of all the means reasonably likely to be used, such as singling out, either by the controller or by another person to identify the natural person directly or indirectly,"</em> considering <em>"the available technology at the time of the processing and technological developments."</em></p>
+<p>Two things follow before any court is consulted. First, <strong>the stores the vendors describe hold the chunks of text next to the numbers.</strong> A store that holds a client's own sentences is holding information relating to the people those sentences are about, and the numbers filed beside them do not change that. Second, for <strong>numbers held alone</strong>, "the available technology" and "technological developments" now include published methods for turning numbers back into text.</p>
+<p><strong>The Court of Justice has said that the answer can differ depending on who holds the data</strong>, in a line of cases that runs back to <em>Breyer</em> (2016). Its most recent statement came on 4 September 2025, in <em>EDPS v SRB</em> (Case C-413/23 P), where the Court held that pseudonymised data <em>"must not be regarded as constituting, in all cases and for every person, personal data"</em>, <em>"in so far as pseudonymisation may, depending on the circumstances of the case, effectively prevent persons other than the controller from identifying the data subject in such a way that, for them, the data subject is not or is no longer identifiable."</em></p>
+<p>But the Court put a limit on that in the paragraph before: <em>"in so far as it cannot be ruled out that those third parties have means reasonably allowing them to attribute pseudonymised data to the data subject, such as cross-checking with other data at their disposal, the data subject must be regarded as identifiable."</em> And for the organisation that did the pseudonymising, which usually holds the extra information needed to identify the person, the data stay personal.</p>
+<p>Two cautions about that judgment. It was decided under the regulation that governs the EU's own institutions, the GDPR's twin, whose definitions mirror the GDPR's, and not under the GDPR itself. And it says nothing about embeddings, AI or search. It tells you <em>how</em> to ask the question. It does not answer it for vectors.</p>
+<h3>The citation everyone reaches for, and why it does not answer this</h3>
+<p>Ask how European data protection law treats AI, and the answer usually cites the European Data Protection Board's <strong>Opinion 28/2024</strong>, adopted on 17 December 2024. It is an important document. It is not about search indexes.</p>
+<p>Its own words set its scope: <em>"the scope of this Opinion only covers the subset of AI models that are the result of a training of such models with personal data."</em> It is about <strong>models</strong>, meaning the trained machine from Part 1: when a model trained on personal data can be called anonymous, when legitimate interest can justify developing and deploying one, and what follows if the training was unlawful. Search the full text for "retrieval", "embedding", "vector" or "index", and none of the four appears.</p>
+<p>What the Opinion says about models is striking: that training data <em>"may still remain ‘absorbed’ in the parameters of the model, namely represented through mathematical objects"</em>, and may be <em>"extractable."</em> It is tempting to carry that across to embeddings, since both are information represented as numbers. <strong>But an index of your documents is not a trained model.</strong> It is closer to a filing system: each entry was made from one specific chunk, is stored beside that chunk, and can be found and deleted on its own. Citing the Opinion for an index cites it for something outside the scope it set itself.</p>
+<p>The same caution applies to a paper often cited for the opposite conclusion. In July 2024 the Hamburg data protection authority argued that a large language model does not itself store personal data. It too used the word "embeddings", but for the model's internal workings, and it set the rest of the system aside in terms: its analysis does <em>"not evaluate the processing activities in the entire AI system."</em> It named retrieval as one of those other components. The same paper offers the cleanest analogy for our question: <em>"a library card, even if it only displays a series of digits, can be personal data"</em>, if the person behind the number can be found through the library's records.</p>
+<h3>The regulator text that is on point</h3>
+<p>One regulator text does address this directly. In October 2025 Germany's <strong>Datenschutzkonferenz</strong>, the joint conference of the country's federal and state data protection authorities, published guidance on retrieval systems, stating that its <em>"Fokus"</em> is <em>"Systemen mit Embeddings und Vektordatenbanken"</em>: systems with embeddings and vector databases. Three passages matter (the guidance is in German; the translations are this issue's own):</p>
+<blockquote>
+<p>"…so werden unter anderem personenbezogene Daten aus den Referenzdokumenten durch das Embedding-Modell verarbeitet und in einer Vektordatenbank gespeichert."<br />
+— <em>personal data from the source documents are processed by the embedding model and stored in a vector database.</em></p>
+</blockquote>
+<blockquote>
+<p>"…stehen Betroffenen … in Bezug auf … die Referenzdokumente und die Vektordatenbank die Rechte aus Art. 15 ff. DSGVO zu, soweit hierbei personenbezogene Daten verarbeitet werden."<br />
+— <em>data subjects have their GDPR rights, from access onwards, in relation to the source documents and the vector database, insofar as personal data are processed there.</em></p>
+</blockquote>
+<blockquote>
+<p>"Diese Einträge sind direkt adressierbar und damit auch personenbezogene Daten gezielt löschbar."<br />
+— <em>these entries are directly addressable, and so personal data can be deleted in a targeted way.</em></p>
+</blockquote>
+<p>Note what the guidance treats as the object: the <strong>vector database as a whole</strong>, which on its own description stores each chunk together with its vector. It does not decide whether a bare list of numbers, held with no text, is personal data by itself. It is guidance, not law, and it binds no one outside Germany. It is also, as far as this issue could find, the only regulator text that addresses whether a document search index holds personal data, and it treats the index as a place where personal data live and where data subjects' rights run.</p>
+<h3>California: whatever format it takes</h3>
+<blockquote>
+<p>"“Personal information” means information that identifies, relates to, describes, is reasonably capable of being associated with, or could reasonably be linked, directly or indirectly, with a particular consumer or household."<br />
+— California Civil Code §1798.140(v)(1)</p>
+</blockquote>
+<p><em>Reasonably capable of being associated with.</em> In 2024 California added a paragraph about the forms that information can take. Assembly Bill 1008, approved by the Governor on 28 September 2024, added that personal information <em>"can exist in various formats"</em>, including <em>"Abstract digital formats, including compressed or encrypted files, metadata, or artificial intelligence systems that are capable of outputting personal information."</em></p>
+<p>The list does not mention embeddings, and it is expressly <em>"not limited to"</em> the items it names. Put it beside Google's description of an embedding as a transformation of <em>"the format of your input data"</em>, and the point makes itself: on California's text, a change of format is not a change of category. To escape the definition, California requires more than a change of format. Information is only "deidentified" if it <em>"cannot reasonably be used to infer information about, or otherwise be linked to, a particular consumer,"</em> and the business holding it has taken reasonable measures to ensure it cannot be associated with a consumer or household, has publicly committed not to re-identify it, and has bound its recipients by contract to do the same.</p>
+<hr />
+<h2>India Desk</h2>
+<p><strong>The Act names the index.</strong> Section 2(x) of the Digital Personal Data Protection Act, 2023 defines "processing" as a list of operations on digital personal data, <em>"such as collection, recording, organisation, structuring, storage, adaptation, retrieval, use, alignment or combination, indexing, sharing…"</em>. The GDPR's list has "retrieval" and "adaptation" but not <strong>indexing</strong>. The Indian Act names it. Cutting a client's documents into chunks, converting them and filing them in a store is, on the words of s.2(x), <em>storage</em>, <em>adaptation</em> and <em>indexing</em> of whatever personal data those documents contain. That is so however the resulting numbers are later classified.</p>
+<p><strong>The definition reaches "in relation to".</strong> Personal data is <em>"any data about an individual who is identifiable by or in relation to such data"</em> (s.2(t)). Not only data that identifies someone by itself, but data in relation to which someone is identifiable. An entry in a store that sits next to the chunk it was made from, and points back to the file it came from, is a strong candidate on those words.</p>
+<p><strong>The Act has no exit for "we changed its form".</strong> The words <em>anonymise</em>, <em>pseudonym</em>, <em>de-identify</em>, <em>derived</em>, <em>infer</em>, <em>embedding</em> and <em>vector</em> appear nowhere in the Act, and nowhere in the DPDP Rules, 2025. India has no statutory category of anonymised or de-identified data at all. The only question is s.2(t). Where the Rules do mention transformed data, they treat it as a way of <em>protecting</em> personal data, not of leaving the Act. Rule 6(1)(a) lists among security safeguards <em>"securing of personal data through encryption, obfuscation, masking or the use of virtual tokens mapped to that personal data."</em></p>
+<p><strong>So the Indian question is narrower than the European one, and harder to escape.</strong> There is no Recital 26, no recipient-by-recipient analysis of the kind the Court of Justice adopted, and no deidentification safe harbour of the kind California offers. There is only whether an individual is identifiable <em>by or in relation to</em> the data, applied to a store that, as the vendors describe it, keeps the text beside the numbers.</p>
+<hr />
+<h2>Global: one question, three phrasings</h2>
+<p><strong>Europe asks whether anyone could identify the person with the means reasonably likely to be used, and asks it holder by holder, a line of cases that runs from <em>Breyer</em> in 2016 to <em>EDPS v SRB</em> in September 2025. California asks whether the information is reasonably capable of being associated with a consumer, in whatever format it now takes. India asks whether the person is identifiable by or in relation to the data, and has named indexing as processing.</strong></p>
+<p>None of the three statutes mentions embeddings. One German guidance note addresses the index directly and treats it as holding personal data. <strong>And in the stores the vendors describe, the question in its hardest form, a list of numbers with nothing beside it, rarely arises, because the store keeps the words right next to the numbers.</strong></p>
+<hr />
+<h2>What to do next</h2>
+<p><strong>Three things for yourself.</strong></p>
+<ol type="1">
+<li><strong>Read "it has read my document" as "it has indexed my document."</strong> Each upload can leave two things behind: the file, and the chunks and numbers built from it. Deleting one is not proof that the other has gone. Where the product lets you see and delete uploaded files, projects and library items separately, delete each.</li>
+<li><strong>When the exact words matter, search with the exact words.</strong> A section number, a clause reference, a date, a party's name: ask for the string itself, then open the passage the answer relied on. Search by meaning is built to find paraphrase, and its makers say it <em>"can miss crucial exact matches."</em></li>
+<li><strong>Treat a confident answer as an answer from some of the document.</strong> The model saw the chunks the search picked, not the bundle. If the answer ignores something you know is in there, it may never have been shown it. Ask about that page directly.</li>
+</ol>
+<p><strong>Three things before a client builds a product that searches its users' documents.</strong></p>
+<ol start="4" type="1">
+<li><strong>Put the index on the data map as its own store.</strong> What it holds (chunks of text <em>and</em> their numbers), where it is hosted, which vendor runs it, what its retention setting is, and who can query it. A data map that lists "uploaded files" and stops there has left out a second copy.</li>
+<li><strong>Make deletion reach the index, and test it.</strong> Delete a document and then search for a sentence from it. The vendors' own documentation warns that removal can be <em>"eventually consistent"</em> and that stores are kept <em>"until deleted"</em> unless an expiry is set. Germany's regulators, in their guidance, treat the entries as <em>"direkt adressierbar"</em>, directly addressable, which makes "we could not find it in the index" a weak answer to an erasure request.</li>
+<li><strong>Do not describe vectors as anonymous.</strong> Not in the privacy notice, not in the vendor contract, not in the data protection impact assessment. The published research shows short text can often be rebuilt from its numbers by an attacker who also has access to the embedding model, and the Court of Justice has said that data remain personal for a recipient who can link them back.</li>
+</ol>
+<p><strong>Two things about what goes in.</strong></p>
+<ol start="7" type="1">
+<li><strong>Minimise before indexing, not after.</strong> The German guidance says that where personal data are not needed, they should be <em>"zu entfernen oder zu anonymisieren"</em>: removed or anonymised before documents are cut into chunks. Taking a name out of a document before it is indexed is much easier than finding every chunk and vector it ended up in afterwards.</li>
+<li><strong>Remember what the index cannot fix.</strong> Retrieval changes what the model is shown. It does not change what the model already learned in training. The German authorities make the same point: whatever the advantages of a retrieval system, <em>"bleiben die Probleme bei der Datenlöschung im Sprachmodell bestehen"</em>. The problems of deleting data from the language model itself remain.</li>
+</ol>
+<p><strong>If you have come in at Part 4</strong>, the three issues before it are free, need no account, and take under half an hour each:</p>
+<ul>
+<li><strong>Part 1 — It predicts the next word. That is the whole machine.</strong> → <a href="https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/">https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/</a></li>
+<li><strong>Part 2 — Where your draft actually goes.</strong> → <a href="https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/">https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/</a></li>
+<li><strong>Part 3 — What "delete" actually deletes.</strong> → <a href="https://buttondown.com/the_desk/archive/what-delete-actually-deletes/">https://buttondown.com/the_desk/archive/what-delete-actually-deletes/</a></li>
+</ul>
+<hr />
+<h2>PRACTITIONER'S VERDICT</h2>
+<blockquote>
+<p><strong>What to tell a colleague this week.</strong> When a product "reads" a document, it cuts it into pieces, turns each piece into a list of numbers, and stores the pieces and the numbers together, so that it can search by meaning. That makes it good at paraphrase and weak at exact references, and it means the model answers from the passages the search picked, not from the whole document. The store is a second copy. On the vendors' own developer documentation it is kept <em>"until deleted"</em>, and in one case <em>"indefinitely"</em> after the file itself has gone. <strong>Is a list of numbers personal data?</strong> In the stores the vendors describe, the question barely arises, because the words are stored right beside the numbers. For numbers held alone, published research shows short text can be rebuilt from them. European law asks who could identify the person and with what means, holder by holder. California's statute says personal information can exist in various formats, including compressed or encrypted files, and the list is open. India names <em>indexing</em> as processing and has no anonymisation exit at all. <strong>The document most people cite, EDPB Opinion 28/2024, is about trained models, not search indexes.</strong> The regulator text that is on point is Germany's, from October 2025, and it treats the index as a place where personal data are stored and where data subjects' rights run.</p>
+</blockquote>
+<hr />
+<h2>Sources, as read</h2>
+<ul>
+<li><strong>OpenAI</strong>, developer documentation: <em>Vector embeddings</em>, <em>Retrieval</em>, <em>File search</em>, <em>Data controls in the OpenAI platform</em> (no date shown on the pages). Help Center: <em>File Uploads FAQ</em> ("Updated: 10 days ago"), <em>Projects in ChatGPT</em> ("Updated: 2 days ago").</li>
+<li><strong>Anthropic</strong>: <em>Embeddings</em>, Claude Platform Docs (no date shown); <em>Introducing Contextual Retrieval</em> (published 19 September 2024); Claude Help Center, <em>Retrieval augmented generation (RAG) for projects</em> ("Updated over a week ago").</li>
+<li><strong>Google</strong>, Gemini API: <em>Embeddings</em> and <em>File search</em> (both "Last updated 2026-09-17 UTC" when read on 22 September; on 27 September <em>File search</em> showed "Last updated 2026-09-23 UTC", with every quotation used here unchanged).</li>
+<li><strong>Study</strong>: John X. Morris, Volodymyr Kuleshov, Vitaly Shmatikov and Alexander M. Rush, <em>Text Embeddings Reveal (Almost) As Much As Text</em>, EMNLP 2023 (arXiv:2310.06816).</li>
+<li><strong>Europe</strong>: Regulation (EU) 2016/679 (GDPR), Articles 4(1) and 4(2), Recital 26 · Court of Justice, <em>Breyer</em>, Case C-582/14, judgment of 19 October 2016 · Court of Justice, <em>EDPS v SRB</em>, Case C-413/23 P, judgment of 4 September 2025 · EDPB, Opinion 28/2024, adopted 17 December 2024 · Datenschutzkonferenz, <em>Orientierungshilfe zu datenschutzrechtlichen Besonderheiten generativer KI-Systeme mit RAG-Methode</em>, Version 1.0, October 2025 · Hamburg Commissioner for Data Protection and Freedom of Information, <em>Discussion Paper: Large Language Models and Personal Data</em>, July 2024 · EDPS, TechSonar, <em>Retrieval-augmented generation (RAG)</em>.</li>
+<li><strong>California</strong>: Civil Code §1798.140, as amended by Assembly Bill 1008 (Statutes of 2024, chapter 802).</li>
+<li><strong>India</strong>: Digital Personal Data Protection Act, 2023, sections 2(t) and 2(x) · Digital Personal Data Protection Rules, 2025, Rule 6(1)(a).</li>
+</ul>
+<p>Vendor pages were read first-hand on 22 September 2026 and re-checked on 27 September 2026. Translations from the German are this issue's own.</p>

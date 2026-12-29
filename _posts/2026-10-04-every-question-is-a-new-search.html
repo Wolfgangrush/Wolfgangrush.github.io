@@ -1,0 +1,231 @@
+---
+title: "Every question is a new search."
+description: "A product that answers from your documents searches them again for every question. One question, followed stop by stop."
+---
+<p><em>The Primer, Part 5. First sent by email on 4 October 2026. The law and the vendors&rsquo; pages are as read then.</em></p>
+<p><strong>Correction, December 2026:</strong> the duties under India&rsquo;s Digital Personal Data Protection Act described here start only in May 2027. One corrected paper for Parts 4 and 5 will be on this site on 5 January 2027.</p>
+<p><em>Each time you ask a question, the product goes back to the store, picks a few passages, and hands them to the model. This issue follows one question around that loop, stop by stop, and explains why the law treats every pass as processing in its own right.</em></p>
+<p><strong>Where we've been</strong></p>
+<ul>
+<li><strong>Part 1 — It predicts the next word. That is the whole machine.</strong> A language model guesses the next word, then does it again. There is no step in that loop where it consults a source. → <a href="https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/">https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/</a></li>
+<li><strong>Part 2 — Where your draft actually goes.</strong> Which account you were logged into decides whether your text is used for training, and whether any processor relationship exists at all. → <a href="https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/">https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/</a></li>
+<li><strong>Part 3 — What "delete" actually deletes.</strong> The conversation, the product's notes about you, and your files are separate records, each with its own delete button. → <a href="https://buttondown.com/the_desk/archive/what-delete-actually-deletes/">https://buttondown.com/the_desk/archive/what-delete-actually-deletes/</a></li>
+<li><strong>Part 4 — Your document, as a list of numbers.</strong> When a product "reads" a document, it cuts it into pieces, turns each piece into a list of numbers, and stores the pieces and the numbers together. → <a href="https://buttondown.com/the_desk/archive/your-document-as-a-list-of-numbers/">https://buttondown.com/the_desk/archive/your-document-as-a-list-of-numbers/</a></li>
+</ul>
+<p><strong>This issue assumes you know nothing about how these systems work.</strong> Every term is explained before it is used.</p>
+<hr />
+<h2>Start here</h2>
+<p>A firm has spent a year loading its old files into an AI product: advice notes, contracts, pleadings, and the correspondence around them. On Monday a junior lawyer asks it a question: <em>have we ever advised a contractor on delay caused by late access to the site?</em></p>
+<p>The answer is fluent. Under it sit three passages the product says it relied on. Two come from old precedents. The third comes from an advice note written for a different client, in a dispute the junior was never staffed on. It names the site manager who was dismissed over the delay.</p>
+<p>Nobody uploaded anything on Monday. Nothing was trained. The files had been in the product for months. <strong>So what happened on Monday?</strong></p>
+<p>A search happened. The product took the question, turned it into a search of everything the firm had loaded, picked a handful of passages, and handed them to the model along with the question. On Tuesday, when someone else asks something else, it will do all of that again from the beginning.</p>
+<p><strong>That loop is called <em>retrieval-augmented generation</em>, usually shortened to RAG.</strong> Part 4 described what is kept. This issue describes what is done with it: one question, followed around the loop, stop by stop.</p>
+<p>The lawyer's question comes near the end. When those files were opened, each client was told what its information was for. Every time the product goes back to the store, it is using that information again. Is it still using it for the thing the client was told?</p>
+<hr />
+<h2>What Part 4 left open</h2>
+<p>Part 4 ended with eight steps and one sentence about them: steps 5 to 8 <em>"happen every time you ask."</em> It then treated those four steps as simple. You ask, it matches, it pastes, the model answers. The vendors' own documentation shows that more happens in between, and each extra step is a place where your question, or your client's document, goes somewhere.</p>
+<p>Three terms carry over.</p>
+<p><strong>THE MODEL</strong> is the next-word predictor from Part 1. It keeps nothing between turns. Part 1 said of the model's own loop that there is no step in it where it consults a source.</p>
+<p><strong>THE CONTEXT WINDOW</strong> is the text the model is given for a single reply, and the only thing it can see.</p>
+<p><strong>THE STORE</strong> is what Part 4 described: your documents, cut into pieces called chunks, each chunk filed next to a list of numbers that stands for its meaning.</p>
+<p>Retrieval-augmented generation is the arrangement that adds the missing step. It does not change the model. It puts a search in front of it.</p>
+<hr />
+<h2>The name, and the idea behind it</h2>
+<p>The name comes from a 2020 research paper by a team at Facebook AI Research, University College London and New York University. They described <em>"models which combine pre-trained parametric and non-parametric memory for language generation."</em></p>
+<p>Those two phrases are the whole design.</p>
+<p><strong>Parametric memory</strong> is whatever the model absorbed in training. Part 1 called the billions of numbers adjusted during training the model's <em>parameters</em>. Whatever the model "knows" is held there, and nowhere you can point to.</p>
+<p><strong>Non-parametric memory</strong> is a store of text that sits outside the model and can be searched. In the paper's words: <em>"We refer to the document index as the non-parametric memory."</em></p>
+<p>The authors had two reasons for building it this way, and both matter to a lawyer. For a model that relies on training alone, they wrote, <em>"providing provenance for their decisions and updating their world knowledge remain open research problems."</em> An outside store answers both. It can show where an answer came from, and it can be changed. Their store, they said, is <em>"(i) human-readable, lending a form of interpretability to our model, and (ii) human-writable, enabling us to dynamically update the model’s memory by editing the document index."</em></p>
+<p>That second property is why Part 4 could say that an entry in the store can be found and deleted, while what a model learned in training cannot easily be. It has a consequence the paper did not need to spell out. <strong>If the knowledge lives outside the model, the model has to be handed it. Every time.</strong></p>
+<p>One caution about the paper. The 2020 system also trained its search component and its model together. Most products today do not. They search, paste and generate. The name stayed.</p>
+<hr />
+<h2>One question, six stops</h2>
+<p>What follows is the order of events when you press Enter, as the vendors and one regulator describe it. Not every product makes every stop. Each stop is documented by at least one of them.</p>
+<h3>Stop 1. The question is rewritten</h3>
+<p>The text you typed is not always the text that is searched. OpenAI's developer documentation offers builders <em>"a setting to automatically rewrite your queries for optimal performance"</em>, and shows what that looks like:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>What the user typed</th>
+<th>What was searched</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I’d like to know the height of the main office building."</td>
+<td>"primary office building height"</td>
+</tr>
+<tr>
+<td>"How do I file a complaint about a service issue?"</td>
+<td>"service complaint filing process"</td>
+</tr>
+</tbody>
+</table></div>
+<p>The trade word for the text that is actually sent to the search is the <strong>query</strong>. On that platform the rewriting is something the builder switches on, and the rewritten version is recorded: <em>"The rewritten query will be available in the result’s search_query field."</em></p>
+<p>In many products the model itself decides whether to search at all. OpenAI's documentation describes what is returned <em>"When this tool is called by the model"</em>. Claude's help centre tells users of its projects feature: <em>"you'll see Claude using a project knowledge search tool when it needs to find relevant information from your uploaded content."</em> (A <strong>tool</strong>, here, is a function the product lets the model trigger. A later part of this series is about them.)</p>
+<p><strong>So the first thing that happens to your question is that the product decides what your question is.</strong></p>
+<h3>Stop 2. The question becomes numbers</h3>
+<p>Part 4 explained that each chunk is turned into a list of numbers, called an embedding. The same now happens to the question. Google's documentation: <em>"When you make a query, it's also converted into an embedding."</em> Germany's data protection authorities describe the same step: <em>"wird auch die Eingabe mit Hilfe desselben Embedding-Models in einen Anfragevektor überführt"</em>, that is, the input too is converted into a query vector by the same embedding model.</p>
+<p>So your question is sent to the embedding model, and the embedding model need not belong to the company whose model writes the answer. Anthropic's documentation says so of itself: <em>"Anthropic does not offer its own embedding model."</em></p>
+<p>A question put to a firm's documents is rarely neutral. <em>What did we tell the hospital about the consultant's dismissal?</em> names a client, a matter and a person. That sentence has now been processed by a second system.</p>
+<h3>Stop 3. The filter</h3>
+<p>Before the search runs, the product can narrow what is searched. The labels it uses are called <strong>metadata</strong>: facts attached to each file, such as its date, its author, the matter it belongs to, or who is allowed to see it. OpenAI says filters let a builder <em>"target files based on their attributes before performing semantic search."</em> Google says metadata is <em>"useful when you have multiple documents in a File Search store and want to search only a subset of them."</em></p>
+<p>This is also where access rights are enforced, if they are enforced anywhere. Microsoft says of its workplace assistant: <em>"Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions."</em> Its index, it says, <em>"only surfaces the results to a user if the user already has access to the content controlled by role-based access control."</em></p>
+<p>There is a reason the wall has to stand here and not further on. The German authorities put it plainly:</p>
+<blockquote>
+<p>"Im Vergleich dazu kann im Sprachmodell (LLM) selber nicht gesteuert werden, auf welche Informationen bestimmte Nutzer Zugriff haben dürfen und auf welche Informationen kein Zugriff bestehen darf."<br />
+— <em>By comparison, it cannot be controlled within the language model itself which information particular users may have access to and which they may not.</em></p>
+</blockquote>
+<p><strong>Once a passage is in the context window, the model will use it. It has no idea who is asking.</strong></p>
+<p>And the filter can only enforce the permissions it is given. Microsoft again: <em>"It's important to note that indexing data doesn't change access permissions to content"</em>. A folder that was shared too widely five years ago has been protected, until now, mostly by the fact that nobody knew to look in it. A search by meaning finds it. Microsoft's own word for the underlying problem is "oversharing". The European Data Protection Supervisor describes the same effect: <em>"RAG should be seen as a mechanism that allows users to retrieve information from systems where access is normally restricted, and where sensitive data could be inadvertently exposed, whether by accident or deliberate action."</em></p>
+<h3>Stop 4. The search and the shortlist</h3>
+<p>Now the search itself, which Part 4 covered: the store returns the chunks whose numbers sit closest to the question's. OpenAI's file search works <em>"through semantic and keyword search"</em>, by meaning and by matching words.</p>
+<p>What Part 4 did not say is how few passages survive. On OpenAI's retrieval service, <em>"A response will contain 10 results maximum by default, but you can set up to 50"</em>. A builder can also set a minimum score, and OpenAI is candid about the cost: a higher threshold <em>"will limit the results to more relevant chunks, though it may exclude some potentially useful ones."</em></p>
+<p>Many systems then add a second pass. A <strong>reranker</strong> is another model whose only job is to read each candidate passage beside the question and give it a score. Anthropic's engineers describe the steps: <em>"Perform initial retrieval to get the top potentially relevant chunks (we used the top 150)"</em>, then <em>"give each chunk a score based on its relevance and importance to the prompt, then select the top-K chunks (we used the top 20)"</em>. Those numbers are from their own tests, not a product setting. They add: <em>"There are several reranking models on the market. We ran our tests with the Cohere reranker."</em></p>
+<p>Count the models. One turned the question into numbers. One scored the candidates. One will write the answer. <strong>A single question can pass through three models, and nothing requires that one company run all three.</strong></p>
+<h3>Stop 5. The paste</h3>
+<p>The passages that survive are added to the question. Anthropic: <em>"Add the top-K chunks to the prompt to generate the response."</em> Microsoft numbers the steps of its own sequence, and the third is: <em>"Copilot sends the modified prompt to the Large Language Model (3)"</em>. The German guidance calls the result the <em>erweiterte Anfrage</em>, the augmented request. This is the "augmented" in the name.</p>
+<p>This is the moment your client's words reach the model. It is also the moment they are copied a third time. Part 4 counted two copies: the file, and the chunks in the store. The augmented request is a third, and it is kept under the rules for conversations, not the rules for the store.</p>
+<p>Microsoft says so in terms: <em>"the information contained within your prompts, the data they retrieve, and the generated responses are processed and stored"</em>. The stored record <em>"includes the user's prompt and Copilot's response, including citations to any information used to ground Copilot's response."</em></p>
+<p>OpenAI's developer platform says that <em>"the Responses API has a 30 day Application State retention period by default"</em> (the Responses API is its main interface for building these products), and that its abuse monitoring logs <em>"may contain certain customer content, such as prompts and responses"</em>, and are <em>"retained for up to 30 days"</em>. OpenAI's page does not say in terms that retrieved passages are logged. It says prompts are. In a retrieval answer, the passages are part of the prompt.</p>
+<h3>Stop 6. The answer, and the citations under it</h3>
+<p>The model writes its answer from the augmented request. Many products then show which passages were used. OpenAI's file search returns the model's reply <em>"along with the file citations."</em> Google says a response <em>"may include citations that specify which parts of your uploaded documents were used to generate the answer. This helps with fact-checking and verification."</em></p>
+<p>Two details. First, a citation is not the same as being shown what the search found. OpenAI: <em>"While you can see annotations (references to files) in the output text, the file search call will not return search results by default."</em> The builder has to ask for them.</p>
+<p>Second, the passages do not bind the model. The German guidance notes that, depending on how a system is designed, a model can tend <em>"insbesondere bei widersprüchlichen Inhalten das Wissen aus den Trainingsdaten wiederzugeben und die Inhalte aus den Referenzdokumenten zu verwerfen"</em>: particularly where contents conflict, to repeat what it learned in training and discard what the reference documents say.</p>
+<h3>And then it starts again</h3>
+<p>The model keeps nothing between turns. The next question makes all six stops again. The German authorities say it in one sentence:</p>
+<blockquote>
+<p>"Die erweiterte Anfrage wird jedes Mal neu aus der Datenquelle erstellt."<br />
+— <em>The augmented request is created anew each time from the data source.</em></p>
+</blockquote>
+<p>Some products go round more than once for a single question. The same guidance mentions systems that <em>"iterativ mehrere Anfragen an den Retriever schicken"</em>, which send several requests to the search component, one after another.</p>
+<p>In order:</p>
+<ol type="1">
+<li><strong>It rewrites.</strong> The product, often the model itself, decides whether to search and what to search for.</li>
+<li><strong>It converts.</strong> The query becomes a list of numbers.</li>
+<li><strong>It filters.</strong> Labels and permissions narrow what may be searched.</li>
+<li><strong>It shortlists.</strong> The store returns candidates, a second model may score them, and a few survive.</li>
+<li><strong>It pastes.</strong> The survivors are added to your question and sent to the model. A copy is kept with the conversation.</li>
+<li><strong>It answers</strong>, and may show where it looked.</li>
+</ol>
+<p><em>(The PDF edition of this issue draws the loop as a diagram — link at the end.)</em></p>
+<hr />
+<h2>Two consequences for how you use it</h2>
+<p><strong>One — a citation shows where it looked, not that it read it right.</strong> Anthropic's documentation makes a precise promise about its citation feature: <em>"citations are guaranteed to contain valid pointers to the provided documents."</em> A valid pointer means the passage exists. It does not mean the passage supports the sentence it sits under.</p>
+<p>Researchers at Stanford and Yale tested that gap on commercial legal research tools built on retrieval. Their definition is the one a lawyer would use: <em>"we define a hallucination as a response that contains either incorrect information or a false assertion that a source supports a proposition."</em> They found:</p>
+<blockquote>
+<p>"…the AI research tools made by LexisNexis (Lexis+ AI) and Thomson Reuters (Westlaw AI-Assisted Research and Ask Practical Law AI) each hallucinate between 17% and 33% of the time."<br />
+— Magesh, Surani, Dahl, Suzgun, Manning and Ho, <em>Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools</em> (preprint, 30 May 2024)</p>
+</blockquote>
+<p>Read that result with its conditions:</p>
+<ul>
+<li><strong>The tools were tested as they stood in 2024.</strong> The figures are from the preprint of 30 May 2024. The study was later published in the <em>Journal of Empirical Legal Studies</em> (2025).</li>
+<li><strong>The questions were built to be hard.</strong> There were over 200 of them, on United States law. The authors say their figure <em>"is not meant to be an unbiased estimate of the (unknown) population-level rate of hallucinations in legal AI queries, but rather to assess whether hallucinations have in fact been solved by RAG, as claimed."</em></li>
+<li><strong>Retrieval reduced the problem.</strong> The same abstract says hallucinations <em>"are reduced relative to general-purpose chatbots"</em>.</li>
+<li><strong>It is research, not a ruling.</strong> No court or regulator has adopted its figures.</li>
+</ul>
+<p>Their account of where it goes wrong is the useful part. <em>"Many failures in the three systems stem from poor retrieval"</em>, they write, and <em>"retrieval itself often requires legal reasoning."</em> A passage can be genuine and still be the wrong authority, because it is for <em>"the wrong jurisdiction, wrong statute, wrong court, or has been overruled."</em> Their conclusion is measured. Such tools have value, <em>"particularly when used as the first step of legal research rather than the last word."</em></p>
+<p><strong>Two — your question is a record too.</strong> It was rewritten, converted, scored against passages, pasted into a prompt and stored with the answer. On the German authorities' reading, data subjects' rights run <em>"in Bezug auf den Eingabeprompt und die Ausgabe"</em>, in relation to the input prompt and the output, as well as the documents and the store. <strong>Put into the question box only what you would be content to find in the file.</strong></p>
+<hr />
+<h2>When the store is a graph</h2>
+<p>Search by meaning finds passages that resemble the question. It is poor at questions that need facts joined up across many documents. Microsoft's documentation for one alternative says the ordinary approach <em>"struggles to connect the dots."</em></p>
+<p>The alternative is to have a model read every chunk in advance and build a map. The map is called a <strong>knowledge graph</strong>: a set of named things, and the links between them. Microsoft Research published the method in 2024 under the name GraphRAG. Its paper describes the first step: <em>"the LLM is prompted to extract instances of important entities and the relationships between the entities from a given chunk. Additionally, the LLM generates short descriptions for the entities and relationships."</em> ("LLM", for large language model, is the trade term for what this series calls the model.)</p>
+<p>An <strong>entity</strong>, in the project's documentation, is one of the <em>"people, places, events"</em> found in the text. The system can also extract <strong>claims</strong>, which are <em>"statements about entities which may be time-bound."</em> It then merges everything said about each entity into one description, by <em>"asking the LLM for a short summary that captures all of the distinct information from each description."</em></p>
+<p>For a lawyer, the important sentence is the paper's own account of what those summaries are: <em>"meaningful summaries of concepts that, in the case of relationships and claims, may not be explicitly stated in the text."</em></p>
+<p><strong>So an index of this kind is no longer only a copy of your documents.</strong> It holds new sentences about named people, written by a model, which the documents themselves may never have stated. A store of chunks can be wrong only in what it retrieves. A graph can be wrong in what it says.</p>
+<p>This is one published method, not a description of any product you are using, and no regulator text read for this issue addresses it. But where a system is built this way, what it has written about a person is something the organisation now holds about that person.</p>
+<hr />
+<h2>Where the law grips</h2>
+<h3>Each stop has a name in the definition</h3>
+<blockquote>
+<p>"‘processing’ means any operation or set of operations which is performed on personal data… such as collection, recording, organisation, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or otherwise making available, alignment or combination…"<br />
+— Article 4(2), GDPR</p>
+</blockquote>
+<p>Part 4 was about the first half of that list: <em>recording, organisation, structuring, storage, adaptation</em>. The loop is the second half. The search is <em>retrieval</em> and <em>consultation</em>. The paste is <em>use</em> and, where the model is run by another company, <em>disclosure by transmission</em>. A graph that joins what several documents say about one person is <em>alignment or combination</em>. Where the documents contain personal data, each stop is an operation the Regulation names.</p>
+<h3>Europe: every later use is "further processing", and the test is purpose</h3>
+<blockquote>
+<p>"collected for specified, explicit and legitimate purposes and not further processed in a manner that is incompatible with those purposes"<br />
+— Article 5(1)(b), GDPR, the principle of "purpose limitation"</p>
+</blockquote>
+<p>The Court of Justice applied that principle to a second database in <em><strong>Digi</strong></em> (Case C-77/21, 20 October 2022). After a server failure in April 2018, a Hungarian telecoms company copied the personal data of about a third of its private customers into a test database, and then left it there. In September 2019 an "ethical hacker" got into it. The data had been collected to perform the customers' contracts. Was the copy a breach of purpose limitation?</p>
+<p>The Court held, first, that <em>"the recording and storage, by the controller, in a newly created database, of personal data stored in another database constitutes ‘further processing’ of those data."</em> It then defined the word:</p>
+<blockquote>
+<p>"…any processing of personal data which is subsequent to the initial processing constituted by the initial collection of those data constitutes ‘further’ processing of those data, regardless of the purpose of that further processing."</p>
+</blockquote>
+<p>And it said when the hard question arises. Compatibility has to be assessed <em>"only if the purposes of that further processing are not identical to the purposes of the initial collection."</em> If they differ, Article 6(4) lists what to weigh: the link between the two purposes, the context in which the data were collected, the nature of the data, the consequences for the people concerned, and the safeguards in place. The Court summed those criteria up as <em>"the need for a specific, logical and sufficiently close link"</em> between the old purpose and the new use.</p>
+<p>On the facts, the Court did not rule the copy out. Testing and fixing the subscriber database was closely linked to performing the contracts. What it did rule out was keeping the copy <em>"for longer than is necessary for the conducting of those tests and the correction of those errors."</em> A second copy lives only as long as its own purpose does.</p>
+<p>Two cautions. <em>Digi</em> is about a copied customer database. It says nothing about AI or search, and applying it to a document store is this issue's reading, not the Court's. And it does <strong>not</strong> mean that each search needs a new legal basis. Recital 50 of the GDPR says that where the further processing is compatible, <em>"no legal basis separate from that which allowed the collection of the personal data is required."</em></p>
+<p>What <em>Digi</em> gives is the method. Building the store is further processing. So is every search of it. <strong>Where a search serves the purpose the data were collected for, the compatibility question does not arise. Where it serves a different one, the compatibility test is asked of that search.</strong> The junior's question on Monday drew on a file opened to advise one client, in order to advise another. That is the point at which <em>Digi</em> tells you to stop and ask.</p>
+<h3>The regulator text on point</h3>
+<p>Part 4 introduced the guidance on retrieval systems published in October 2025 by Germany's <strong>Datenschutzkonferenz</strong>, the joint conference of the country's federal and state data protection authorities. Its section on purpose limitation gives the practical answer. Where staff use one system for different purposes, they must be given different roles, and (the translations are this issue's own):</p>
+<blockquote>
+<p>"Es muss sichergestellt werden, dass die Mitarbeitenden vor der Abfrage die für den Verarbeitungszweck korrekte Rolle erhalten."<br />
+— <em>It must be ensured that, before the query, staff are given the role that is correct for the purpose of the processing.</em></p>
+</blockquote>
+<p><strong>Before the query.</strong> A person who uses the system for more than one purpose must be given the role that fits the purpose before the search is run. The guidance adds that purpose limitation in the store <em>"lässt sich durch eine Mandantentrennung oder funktionale Trennung der Daten technisch umsetzen"</em>: it can be implemented technically, by keeping each tenant's data apart or by separating the data by function.</p>
+<p>It also names a risk that no setting removes:</p>
+<blockquote>
+<p>"Gleichzeitig stellt die Verwendung eines RAG-Systems eine Bedrohung für die Zweckbindung dar."<br />
+— <em>At the same time, the use of a RAG system is a threat to purpose limitation.</em></p>
+</blockquote>
+<p>The threat it has in mind is specific. When passages are handed to the model, they may be linked with whatever personal data the model absorbed in training, and a link of that kind <em>"ggf. nicht in der Ausgabe des RAG-Systems erkennbar ist"</em>, may not be recognisable in the output.</p>
+<p>The limits are the ones Part 4 stated. This is guidance, not law. It binds no one outside Germany. It covers systems built on embeddings and vector stores, and says in terms that other designs are not dealt with.</p>
+<h3>California: each use, measured against the purpose</h3>
+<blockquote>
+<p>"A business’ collection, use, retention, and sharing of a consumer’s personal information shall be reasonably necessary and proportionate to achieve the purposes for which the personal information was collected or processed, or for another disclosed purpose that is compatible with the context in which the personal information was collected, and not further processed in a manner that is incompatible with those purposes."<br />
+— California Civil Code §1798.100(c)</p>
+</blockquote>
+<p><em>Use</em> sits in that sentence beside <em>collection</em> and <em>retention</em>, and each is measured against the purpose. California writes one condition into the sentence itself: the other purpose has to be a <em>disclosed</em> one.</p>
+<hr />
+<h2>India Desk</h2>
+<p><strong>The Act names the stops.</strong> Section 2(x) of the Digital Personal Data Protection Act, 2023 lists the operations that count as processing: <em>"collection, recording, organisation, structuring, storage, adaptation, retrieval, use, alignment or combination, indexing, sharing, disclosure by transmission…"</em>. Part 4 pointed to <em>indexing</em>. The loop is <em>retrieval</em>, <em>use</em>, <em>alignment or combination</em> and <em>disclosure by transmission</em>.</p>
+<p><strong>The purpose is fixed by the notice.</strong> A notice must tell the individual <em>"the personal data and the purpose for which the same is proposed to be processed"</em> (s.5(1)(i)). The Act then defines its own term: <em>"“specified purpose” means the purpose mentioned in the notice given by the Data Fiduciary to the Data Principal"</em> (s.2(za)). Consent <em>"shall signify an agreement to the processing of her personal data for the specified purpose and be limited to such personal data as is necessary for such specified purpose"</em> (s.6(1)).</p>
+<p>The Act's own illustration is a telemedicine app that also asks for the phone's contact list. Because the contact list <em>"is not necessary for making available telemedicine services, her consent shall be limited to the processing of her personal data for making available telemedicine services."</em> Where the basis is not consent but voluntary provision, the anchor is the same. Processing is allowed <em>"for the specified purpose for which the Data Principal has voluntarily provided her personal data"</em> (s.7(a)).</p>
+<p><strong>There is no compatibility test.</strong> Europe lets a controller argue that a new use is compatible with the old purpose. California allows another disclosed, compatible purpose. The Indian Act has neither. The words <em>compatible</em>, <em>incompatible</em> and <em>further processing</em> appear nowhere in the Act, and nowhere in the DPDP Rules, 2025. On the text, a search that serves a purpose outside the notice has to find its own footing: its own consent, one of the legitimate uses in section 7, or an exemption in section 17. One of those exemptions will matter to litigators. Chapter II (apart from two sub-sections of section 8), Chapter III and section 16 do not apply where <em>"the processing of personal data is necessary for enforcing any legal right or claim"</em> (s.17(1)(a)).</p>
+<p><strong>Accuracy is tied to use.</strong> Where personal data is likely to be <em>"used to make a decision that affects the Data Principal"</em> or <em>"disclosed to another Data Fiduciary"</em>, the fiduciary <em>"shall ensure its completeness, accuracy and consistency"</em> (s.8(3)). A retrieval system that feeds a decision is using a chunk, and a chunk is by design a fragment of a document. Whether the personal data in that fragment is complete is a question the Act asks.</p>
+<p><strong>The Rules expect a record of access.</strong> Rule 6 of the DPDP Rules, 2025 lists minimum security safeguards. It comes into force eighteen months after the Rules were published. Two of its safeguards describe Stop 3 and Stop 5: <em>"appropriate measures to control access to the computer resources"</em> (r.6(1)(b)), and <em>"visibility on the accessing of such personal data, through appropriate logs, monitoring and review"</em> (r.6(1)(c)). The fiduciary must also, <em>"for enabling the detection of unauthorised access, its investigation, remediation to prevent recurrence and continued processing in the event of such a compromise, retain such logs and personal data for a period of one year"</em> (r.6(1)(e)), unless another law requires otherwise. In a retrieval system, each search that returns personal data is an access to it.</p>
+<hr />
+<h2>Global: one loop, three ways of asking</h2>
+<p><strong>Europe says every use after collection is further processing, and asks whether its purpose is the same as the original one or compatible with it. California measures each use against the purpose collected for, or another disclosed and compatible one. India fixes the purpose in the notice, names retrieval and use as processing, and has no compatibility test at all.</strong></p>
+<p>None of the three statutes mentions retrieval systems. One judgment, about a copied customer database, supplies the method. One German guidance note supplies the engineering answer: settle the purpose before the query, and keep the data apart. <strong>The common point is that the test does not attach to the store alone. It attaches to each use of it.</strong></p>
+<hr />
+<h2>What to do next</h2>
+<p><strong>Three things for yourself.</strong></p>
+<ol type="1">
+<li><strong>Open the passage under the answer.</strong> A citation proves where the product looked. Whether the passage says what the answer says, for the right jurisdiction and the right court, is still yours to check.</li>
+<li><strong>Treat your question as part of the file.</strong> It is rewritten, converted, scored and stored with the answer. Do not put into it a name or a fact you would not record on the matter.</li>
+<li><strong>Ask what the product is allowed to search.</strong> If it searches across a whole organisation, an answer may rest on a file you were never meant to open, and a colleague's answer may rest on yours.</li>
+</ol>
+<p><strong>Five things before a client builds or buys one.</strong></p>
+<ol start="4" type="1">
+<li><strong>Write down the purpose of each store, and who may ask it what.</strong> The German guidance puts the role <em>before the query</em>. One store for everything, open to everyone, turns every search into a purpose question.</li>
+<li><strong>Fix the permissions before the documents are indexed.</strong> The index does not change who can see what. It makes what they can already see far easier to find.</li>
+<li><strong>Map every stop a question makes.</strong> Which model converts it, which scores the candidates, which writes the answer, who runs each, in which country, and how long each keeps what it was sent.</li>
+<li><strong>Ask whether the system records which passages answered which question.</strong> Without that record, a request for access to the prompt and the output cannot be answered in full, and nobody can show who was shown what. The record is itself personal data, with its own retention period.</li>
+<li><strong>If the index is a graph, treat what it wrote as new data.</strong> Ask who checks the descriptions it generated about named people, how they are corrected, and whether they are deleted when the source document is.</li>
+</ol>
+<p><strong>If you have come in at Part 5</strong>, the four issues before it are free, need no account, and take under half an hour each:</p>
+<ul>
+<li><strong>Part 1 — It predicts the next word. That is the whole machine.</strong> → <a href="https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/">https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/</a></li>
+<li><strong>Part 2 — Where your draft actually goes.</strong> → <a href="https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/">https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/</a></li>
+<li><strong>Part 3 — What "delete" actually deletes.</strong> → <a href="https://buttondown.com/the_desk/archive/what-delete-actually-deletes/">https://buttondown.com/the_desk/archive/what-delete-actually-deletes/</a></li>
+<li><strong>Part 4 — Your document, as a list of numbers.</strong> → <a href="https://buttondown.com/the_desk/archive/your-document-as-a-list-of-numbers/">https://buttondown.com/the_desk/archive/your-document-as-a-list-of-numbers/</a></li>
+</ul>
+<hr />
+<h2>PRACTITIONER'S VERDICT</h2>
+<blockquote>
+<p><strong>What to tell a colleague this week.</strong> A product that answers from your documents searches them again for every question. It may rewrite the question first, turn it into numbers, filter by permissions, shortlist a handful of passages, and paste them into the prompt it sends to the model. Up to three models can touch one question, and the question, the passages and the answer are then stored together as a conversation. Access control has to happen at the search, because the model cannot tell who is asking. A citation under the answer shows where the product looked, not that it read the passage correctly: a 2024 study by researchers at Stanford and Yale, using questions built to be hard, found that retrieval-based legal research tools each hallucinated between 17% and 33% of the time. <strong>Is each search a fresh act of processing?</strong> It is processing by name: <em>retrieval</em> and <em>use</em> are in the GDPR's definition and in India's. The Court of Justice has said that any processing after collection is "further processing", and that the compatibility test is asked when the purpose differs. That does not mean a new legal basis for each search. It means the purpose is tested at each use, not once when the store is built. California measures each use the same way. <strong>India has no compatibility test at all:</strong> the purpose is the one in the notice. The German regulators' practical answer is to settle the purpose before the query, and to keep the data apart.</p>
+</blockquote>
+<hr />
+<h2>Sources, as read</h2>
+<ul>
+<li><strong>OpenAI</strong>, developer documentation: <em>Retrieval</em>, <em>File search</em>, <em>Data controls in the OpenAI platform</em> (no date shown on the pages).</li>
+<li><strong>Anthropic</strong>: <em>Introducing Contextual Retrieval</em> (published 19 September 2024); <em>Citations</em> and <em>Embeddings</em>, Claude Platform Docs (no date shown); Claude Help Center, <em>Retrieval augmented generation (RAG) for projects</em> ("Updated over 3 weeks ago").</li>
+<li><strong>Google</strong>, Gemini API: <em>File search</em> ("Last updated 2026-09-23 UTC").</li>
+<li><strong>Microsoft</strong>: <em>Data, Privacy, and Security for Microsoft Copilot</em> (last updated 18 August 2026); <em>Semantic indexing for Microsoft Copilot</em> (last updated 23 April 2026); GraphRAG project documentation, <em>Welcome</em> and <em>Dataflow</em> (no date shown).</li>
+<li><strong>Studies</strong>: Patrick Lewis and others, <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>, NeurIPS 2020 (arXiv:2005.11401) · Darren Edge and others, <em>From Local to Global: A Graph RAG Approach to Query-Focused Summarization</em> (arXiv:2404.16130, first posted April 2024; quoted from the revised version of 19 February 2025) · Varun Magesh, Faiz Surani, Matthew Dahl, Mirac Suzgun, Christopher D. Manning and Daniel E. Ho, <em>Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools</em> (arXiv:2405.20362, 30 May 2024; later published in the <em>Journal of Empirical Legal Studies</em>, vol. 22, 2025).</li>
+<li><strong>Europe</strong>: Regulation (EU) 2016/679 (GDPR), Articles 4(2), 5(1)(b) and 6(4), Recital 50 · Court of Justice, <em>Digi Távközlési és Szolgáltató Kft. v Nemzeti Adatvédelmi és Információszabadság Hatóság</em>, Case C-77/21, judgment of 20 October 2022 · Datenschutzkonferenz, <em>Orientierungshilfe zu datenschutzrechtlichen Besonderheiten generativer KI-Systeme mit RAG-Methode</em>, Version 1.0, October 2025 · EDPS, TechSonar, <em>Retrieval-augmented generation (RAG)</em>.</li>
+<li><strong>California</strong>: Civil Code §1798.100(c).</li>
+<li><strong>India</strong>: Digital Personal Data Protection Act, 2023, sections 2(x), 2(za), 5(1), 6(1), 7(a), 8(3) and 17(1)(a) · Digital Personal Data Protection Rules, 2025, Rules 1(4) and 6(1).</li>
+</ul>
+<p>Vendor pages were read first-hand on 3 October 2026 and re-checked on 4 October 2026. Translations from the German are this issue's own.</p>

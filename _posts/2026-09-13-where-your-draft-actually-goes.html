@@ -1,0 +1,178 @@
+---
+title: "Where your draft actually goes."
+description: "You paste three paragraphs into a chat box. What happens to them, and the one setting that changes the answer."
+---
+<p><em>The Primer, Part 2. First sent by email on 13 September 2026. The law and the vendors&rsquo; pages are as read then. The main duties under India&rsquo;s data protection Act start in May 2027.</em></p>
+<p><em>You paste three paragraphs into a chat box to tidy the language. This is what happens to them — and the one setting that changes the answer.</em></p>
+<p><strong>Where we've been — Part 1:</strong> <em>It predicts the next word. That is the whole machine.</em> A language model produces a guess at the next word, then does it again. There is no step in that loop where it consults a source. → <a href="https://buttondown.com/the_desk/archive/">https://buttondown.com/the_desk/archive/</a></p>
+<p><strong>This issue assumes you know nothing about how these systems work.</strong> Every term is explained before it is used.</p>
+<hr />
+<h2>Start here</h2>
+<p>It is a Tuesday. You are drafting a reply. One paragraph is not coming out cleanly, so you open ChatGPT or Claude in a browser tab, paste three paragraphs of your own draft in, and ask it to tighten the language.</p>
+<p>Those three paragraphs contain your client's name. The disputed sum. The argument you intend to run.</p>
+<p><strong>Where did they just go?</strong></p>
+<p>Almost everything written about AI and privacy is about <strong>training</strong> — whether these companies were entitled to use the world's books and websites to build their products. That is a real question. <strong>It is also not your problem.</strong> You were not consulted and you have no exposure from it.</p>
+<p>Your problem is the three paragraphs you pasted in on Tuesday.</p>
+<hr />
+<h2>Why Part 1 had to come first</h2>
+<p>Part 1 of this series made a single claim: <strong>a language model predicts the next word, and that is the whole machine.</strong> Given some text, it produces a guess at the next fragment, picks one, adds it on, and repeats. There is no step in that loop where it consults a source, checks a fact, or decides what is true.</p>
+<p>In Part 1 that looked like a point about <em>accuracy</em> — why these systems invent citations, and why the verification burden never moves. It is. But it carries a second consequence, and that consequence is the foundation of everything in this issue.</p>
+<p><strong>If the model is only a next-word predictor, then it holds nothing.</strong> No filing cabinet. No record of your conversation. No memory of you between Tuesday and Wednesday. It reads what it is handed, produces an answer, and retains nothing at all.</p>
+<p>Which forces the question this issue exists to answer.</p>
+<p>Your conversation history is obviously kept somewhere — you can scroll up and read it tomorrow. The thing you are using does appear to remember your name, your preferences, the document you uploaded last week. <strong>If none of that is inside the model, then all of it is somewhere else</strong> — somewhere with a different owner, a different physical location, and a different set of legal duties attached to it.</p>
+<p><strong>Part 1 emptied the box. Part 2 is about where the contents actually are.</strong></p>
+<p>There is a second thing Part 1 gives us. It established that these models are <strong>built</strong> by being shown enormous quantities of text, and that the building is what produced the behaviour. That is what makes <em>"was my text used to build it?"</em> a sensible question at all — and, as we will see, a question with four different answers depending on which account you happened to be logged into.</p>
+<p>So the two parts do different jobs, and they only work in this order. <strong>Part 1 told you what the thing is. Part 2 tells you where your words go.</strong> You cannot answer the second without the first, because almost every wrong answer in this area starts by imagining that "the AI" is one thing that holds your data — when the one part properly called the model is the one part that holds nothing.</p>
+<p><em>Part 1 — "It predicts the next word. That is the whole machine." Free in the archive: <a href="https://buttondown.com/the_desk/archive/">https://buttondown.com/the_desk/archive/</a></em></p>
+<hr />
+<h2>Two nouns, and two events</h2>
+<p>Most confusion here comes from one habit: using "AI", "the model", "the machine" and "the system" as though they were the same thing. They are not. This issue uses exactly <strong>two nouns</strong> — and keeps apart <strong>two events</strong> that are constantly confused.</p>
+<p><strong>THE MODEL.</strong> The thing Part 1 described. Given some text, it produces a guess at what word comes next, then does that again. That is all it does. <strong>It has no memory. It cannot look anything up. It cannot send an email or open a file.</strong> On its own it is inert — closer to a very elaborate autocomplete than to an assistant.</p>
+<p><strong>THE PRODUCT.</strong> The thing you actually log into and pay for: ChatGPT, Claude, Copilot, Gemini. <strong>The model is one component inside it.</strong> The product is the model <em>plus</em> the screen, plus the memory, plus the search and file tools, plus the filters — built and run by a company, often with the help of other companies. When someone says "we use ChatGPT", they are describing <strong>the product</strong>.</p>
+<p>And two events, constantly mistaken for each other:</p>
+<p><strong>TRAINING — how the product was built.</strong> Text is used to <strong>build</strong> the model, before you ever see it. This happened in the past, at the vendor, at enormous scale.</p>
+<p><strong>USE — what happens when you type.</strong> You send text <strong>to</strong> a product that already exists. It travels through that product, is worked on, and an answer comes back. Every time you press enter.</p>
+<p><strong>A vendor who tells you "we do not train on your data" has made a statement about the first event and said nothing at all about the second.</strong> Both can be true at once: your paragraphs were never used to build anything, <em>and</em> your paragraphs passed through several companies in several countries on Tuesday afternoon.</p>
+<hr />
+<h2>Why training is hard to undo — plainly</h2>
+<p><strong>A model is, physically, a very long list of numbers.</strong> Billions of them, usually called <em>parameters</em> or <em>weights</em>. Training is the process of nudging those numbers up and down until the model's guesses about the next word get good.</p>
+<p><strong>Nothing is stored as text.</strong> There is no folder inside the model containing your sentences. There is only the effect your sentences had on the numbers, mixed in with the effect of everything else it ever saw.</p>
+<p><strong>What that means for a deletion request.</strong> In an ordinary database you delete a record — there is a row, you find it, it goes. <strong>Here there is no row.</strong> Your sentence is not sitting in the model as a sentence, so there is nothing to locate and nothing to strike out. You cannot subtract one book from a person's education. Removing the influence generally means rebuilding the model — which is why vendors resist it, and why "just delete it" is a harder instruction than it sounds.</p>
+<p>This is also why <strong>the tier you are on matters so much</strong>: if your text never enters training in the first place, this problem never arises for you.</p>
+<p>European regulators have looked at this. In <strong>Opinion 28/2024</strong>, adopted 17 December 2024, the European Data Protection Board held that a model trained on personal data cannot simply be <em>assumed</em> anonymous — it must be assessed case by case, because personal data may remain embedded in the parameters.<br />
+<em>Source: <a href="https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en">https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en</a> · full text (PDF): <a href="https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf">https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf</a></em></p>
+<hr />
+<h2>What you type, and who keeps it</h2>
+<p>Will your three paragraphs be used to build the next version of the product? <strong>It depends entirely on which account you were logged into.</strong> Same company, same product name, same screen — opposite answer.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>What you are logged into</th>
+<th>Used to train?</th>
+<th>The vendor's own words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ChatGPT</strong> — Free, Plus, Pro <em>(individual)</em></td>
+<td><strong>YES</strong>, unless you opt out</td>
+<td>"When you use our services for individuals such as ChatGPT and Codex, <strong>we may use your content to train our models</strong>." Opt out at Settings → Data Controls → "Improve the model for everyone".</td>
+</tr>
+<tr>
+<td><strong>ChatGPT</strong> — Business, Enterprise, Edu; and the API</td>
+<td>No, by default</td>
+<td>"By default, <strong>we do not train on any inputs or outputs from our products for business users</strong>, including ChatGPT Business, ChatGPT Enterprise, and the API."</td>
+</tr>
+<tr>
+<td><strong>Claude</strong> — Free, Pro, Max <em>(individual)</em></td>
+<td>Only if you allow it — <strong>but see the two exceptions</strong></td>
+<td>Used "if you choose to allow us to use your chats…", if conversations are "<strong>flagged for safety review</strong>", or on explicit opt-in.</td>
+</tr>
+<tr>
+<td><strong>Claude for Work</strong> (Team, Enterprise); and the API</td>
+<td>No, unless you join a partner programme</td>
+<td>"Anthropic <strong>does not use the data you share when using our commercial products to train our models</strong>, unless you choose to participate in our Development Partner Program."</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Read first-hand on 13 September 2026 from: OpenAI Help Centre, "How your data is used to improve model performance" (updated 11 September 2026); OpenAI, "Enterprise privacy" (updated 8 January 2026); Anthropic Privacy Centre, "Is my data used for model training?" and "Does Anthropic Act as a Data Processor or Controller?" (both 17 March 2026).</em> <strong>These pages change. Check them; do not quote this table back at anyone in six months.</strong></p>
+<hr />
+<h2>The two holes in the opt-out</h2>
+<p>Suppose you have switched training off on your personal account. There are two ways your conversation can still be used.</p>
+<h3>Hole one — the thumbs-down button is a consent event</h3>
+<blockquote>
+<p>"<strong>Even if you have opted out of training</strong>, you can still choose to provide feedback… If you choose to provide feedback, <strong>the entire conversation associated with that feedback may be used to train our models.</strong>"<br />
+— OpenAI Help Centre</p>
+</blockquote>
+<p>The other vendor is the same in substance, and adds a retention period:</p>
+<blockquote>
+<p>"When you provide us feedback via our thumbs up/down button, we will store <strong>the entire related conversation</strong>… in our secured back-end <strong>for up to 5 years</strong>."<br />
+— Anthropic Privacy Centre</p>
+</blockquote>
+<p><strong>So the sequence that catches a careful person:</strong> you switch training off; you paste in a draft containing your client's name and the disputed sum; the answer is poor; you click thumbs-down to be helpful — and you have just submitted the whole exchange, with a five-year retention attached, by pressing the button that looked like quality control.</p>
+<h3>Hole two — flagged conversations, which you did not choose</h3>
+<blockquote>
+<p>"Your conversations are flagged for safety review (in which case <strong>we may use or analyze them</strong> to improve our ability to detect and enforce our Usage Policy, <strong>including training models</strong> for use by our Safeguards team…)"<br />
+— Anthropic Privacy Centre, listed as a circumstance in which chats are used</p>
+</blockquote>
+<p><strong>Think about which of your work is most likely to be flagged.</strong> A criminal brief. An allegation of fraud. A sexual-offence matter. A medical record in a compensation claim. The material a filter treats as sensitive is very often the material a lawyer handles.</p>
+<p><strong>The practical rule:</strong> on a personal account, treat the thumbs-up / thumbs-down buttons as a <strong>submission</strong>, not as feedback. If a conversation contains anything you would not put in an email to a stranger, do not rate it.</p>
+<hr />
+<h2>The part most lawyers get backwards</h2>
+<p>When lawyers think about a vendor holding client information, they reach for the familiar apparatus — <em>we are the controller, they are the processor, there will be a data processing agreement.</em> Under Indian law the equivalent instinct is s.8(2) of the DPDP Act, 2023: engage a processor <em>"only under a valid contract"</em>.</p>
+<p><strong>On a personal account, none of that apparatus is in place.</strong></p>
+<blockquote>
+<p>"When a commercial customer creates a Claude for Work account (Team or Enterprise plan)… <strong>the customer is the 'Controller'</strong> of the data submitted by its Users… <strong>Anthropic acts as a 'Processor'</strong> of the data on behalf of the customer."<br />
+— Anthropic Privacy Centre, <em>Does Anthropic Act as a Data Processor or Controller?</em>, 17 March 2026</p>
+</blockquote>
+<p>Consumer plans are dealt with in an entirely separate document, which says no such thing. The other vendor draws the same line from the other side: a data processing agreement is offered for <strong>Business, Enterprise and the API</strong>. Not for the personal plan.</p>
+<p><strong>The personal subscription sitting open in your browser is not a processor arrangement.</strong> There is no data processing agreement. There is no set of instructions the vendor is bound to follow. You are a consumer on standard consumer terms — the same footing as someone asking it for a recipe.</p>
+<p><strong>Moving from a personal plan to a business plan is not an IT upgrade. It is the step that creates the legal relationship you already believed you had.</strong></p>
+<hr />
+<h2>What the product is made of</h2>
+<p>Your paragraphs did not go to "the AI". They went into a product with four separate parts.</p>
+<p><strong>One — the model.</strong> The weights. Reads what it is given, produces an answer, retains nothing.</p>
+<p><strong>Two — the wrapper.</strong> Everything between you and the model: the screen, the hidden block of standing instructions the vendor adds to every request, the filters, and the routing that decides which version answers you today. <strong>When someone says "we use ChatGPT", this is the part they are describing.</strong></p>
+<p><strong>Three — memory.</strong> The model forgets everything between conversations. Every feature that appears to remember is built <em>around</em> it: conversation history re-sent with each message; the stored profile; the index that searches your uploaded documents and pastes extracts in before the model sees them. <strong>"It remembered our contract terms" is never a statement about the model.</strong></p>
+<p><strong>Four — tools.</strong> Web search, file upload, code execution, connectors into a mailbox or a drive. <strong>This is the part that reaches outward.</strong></p>
+<p><strong>Training touched only the first part. What you type goes through all four.</strong></p>
+<hr />
+<h2>The list nobody reads</h2>
+<p><strong>Processor / sub-processor, in plain terms.</strong> If you decide what happens to information, you are responsible for it. A company handling it <strong>on your instructions</strong> is a <strong>processor</strong>. If that company hands it to <em>another</em> company — a hosting firm, a support desk — that one is a <strong>sub-processor</strong>. The chain does not stop at the company on your invoice.</p>
+<p><strong>OpenAI's list, last updated 9 July 2026, names nineteen outside companies and five of its own group entities.</strong> Hosting with Microsoft, Oracle, Google, Amazon, CoreWeave and Cerebras across more than two dozen named countries, India among them. Support with Intercom, Salesforce, Accenture and TaskUs. <strong>Anthropic's names twenty</strong> — support with Intercom in the US, Nutun in South Africa and Boldr in Canada; identity checks with Yoti in the United Kingdom.</p>
+<p>Four things worth two minutes:</p>
+<ul>
+<li><strong>Ticking a box adds a company.</strong> Merge API is <em>"only used when the Customer chooses to enable Connectors in ChatGPT"</em> — a setting any user can change, adding a firm processing across eleven countries.</li>
+<li><strong>A contract setting removes one.</strong> Snowflake is in the chain <em>"except where Zero Data Retention is used"</em>.</li>
+<li><strong>Real people in other countries may read flagged material</strong> — sampled to TaskUs (Philippines), Accenture (US, Canada, Philippines), Cinder (US).</li>
+<li><strong>One feature can be two firms.</strong> Anthropic's web search runs on Brave Search <em>and</em> TurboPuffer.</li>
+</ul>
+<p><em>Both lists rendered first-hand on 13 September 2026: <a href="https://openai.com/policies/sub-processor-list/">https://openai.com/policies/sub-processor-list/</a> · <a href="https://trust.anthropic.com/subprocessors">https://trust.anthropic.com/subprocessors</a></em></p>
+<hr />
+<h2>Where the law grips — and where it does not</h2>
+<p><strong>Europe built a gate.</strong></p>
+<blockquote>
+<p>"The processor shall not engage another processor <strong>without prior specific or general written authorisation of the controller</strong>. In the case of general written authorisation, the processor shall inform the controller of any intended changes concerning the addition or replacement of other processors, thereby <strong>giving the controller the opportunity to object</strong> to such changes."<br />
+— Article 28(2), GDPR</p>
+</blockquote>
+<p>That is <strong>not</strong> a rule about who pays when something goes wrong. It is a rule about <strong>who is allowed to join the chain, and your right to be told before they do.</strong> It is also the only reason those public lists exist: a vendor cannot notify customers of changes without keeping a current published list. Both offer a subscription to it. Almost nobody has subscribed — so a real contractual right expires unread.</p>
+<p><strong>India built no gate at all.</strong> The expression <strong>"Data Processor" appears eight times</strong> in the whole of the DPDP Act, 2023 — once in the definition at s.2(k), once in an illustration, four times in s.8, once in s.6(6), once in s.11(1)(b). <strong>Not one of those eight is a rule about a processor engaging someone else.</strong> No authorisation requirement, no duty to notify, no right to object.</p>
+<p><strong>But no gate is not the same as no grip</strong> — and the provision that does the work is a right given to the individual:</p>
+<blockquote>
+<p>"<strong>the identities of all other Data Fiduciaries and Data Processors with whom the personal data has been shared</strong> by such Data Fiduciary, along with a description of the personal data so shared"<br />
+— Section 11(1)(b), DPDP Act, 2023</p>
+</blockquote>
+<p>Read that against a list of nineteen or twenty companies. <strong>A person in India can require you to name every company that has held their information.</strong> Not a category — identities. The only carve-out, in s.11(2), concerns sharing with another Data Fiduciary authorised by law in connection with offences or cyber incidents.</p>
+<p>And the Act does not stop at telling. On withdrawal of consent you must <em>"cease and cause its Data Processors to cease"</em> (s.6(6)). You must <em>"cause its Data Processor to erase"</em> what you gave them (s.8(7)(b)).</p>
+<p><strong>Cease. Erase. Name.</strong> Three instructions pointing down a chain, given to someone the Act hands no lever to pull.</p>
+<hr />
+<h2>What to do on Monday</h2>
+<ol type="1">
+<li><strong>Check which account you are actually logged into.</strong> Personal or business. This single fact decides whether your text is used for training, and whether any processor relationship exists at all.</li>
+<li><strong>Stop rating conversations on a personal account.</strong> Thumbs-up and thumbs-down submit the whole exchange, opt-out or not, with retention of up to five years at one vendor.</li>
+<li><strong>Open your vendor's sub-processor page and read it once.</strong> Two minutes.</li>
+<li><strong>Check which features are switched on</strong> — connectors, web search, file upload. Several add a named company.</li>
+<li><strong>Subscribe to changes in the list.</strong> The right to object runs from the date of notice.</li>
+<li><strong>If client material is going in, move to a business plan</strong> — not for the features, but because that is where the data processing agreement and the processor relationship actually begin.</li>
+</ol>
+<hr />
+<h2>India Desk</h2>
+<p><strong>Every duty in the Act that touches a processor is a duty to make someone else do something — and there are only three.</strong> Make them cease on withdrawal of consent (s.6(6)). Make them erase (s.8(7)(b)). Name them to the individual on request (s.11(1)(b)). All three point down a chain the Act gives the Data Fiduciary no statutory power to control. Since the statute supplies no reach-down mechanism, the contract has to build one — a right to direct deletion, a right to a current sub-processor list, and a notification term — or all three duties are undischargeable by design.</p>
+<p><strong>There is still nothing in the public record creating a transfer or sub-processing mechanism.</strong> Section 16 remains a power to restrict transfers to notified countries, and no country has been notified. Rule 15 of the DPDP Rules, 2025 reserves a power concerning personal data made available to a foreign State or its agencies, and no such order is in the public domain. Neither touches ordinary commercial sub-contracting. <em>Stated as an absence of record as at the date of this issue, not as a prediction.</em></p>
+<hr />
+<h2>RUNNING CLOCK — computed 13 September 2026</h2>
+<p><em>The distances below are as at the date of this line and nowhere else in this issue.</em></p>
+<ul>
+<li><strong>13 November 2025</strong> — DPDP Rules, 2025 notified. <em>304 days ago.</em></li>
+<li><strong>20 February 2026</strong> — IT Amendment Rules, 2026 in force. <em>205 days ago — in force.</em></li>
+<li><strong>9 July 2026</strong> — OpenAI sub-processor list last updated, as displayed. <em>66 days ago.</em></li>
+<li><strong>13 November 2026</strong> — Consent-Manager registration commences. <em>61 days.</em></li>
+<li><strong>13 May 2027</strong> — s.16 and Rule 15, and the substantive package including s.8 and s.11. <em>242 days.</em></li>
+</ul>
+<hr />
+<h2>PRACTITIONER'S VERDICT</h2>
+<blockquote>
+<p><strong>What to tell a colleague this week.</strong> The question is not whether the tool is safe. It is <strong>which account you were logged into when you pasted the draft in.</strong> On a personal plan your text may be used for training unless you turned it off; the thumbs-down button puts the whole conversation back in whether you turned it off or not; and there is no processor relationship and no data processing agreement of any kind — you are on consumer terms, the same as someone asking for a recipe. On a business plan those three things change together. <strong>It is the cheapest compliance step available in this area and most of the profession has not taken it</strong>, because it looks like a billing decision and is actually a legal one.</p>
+</blockquote>
+<hr />
+<p>This paper as a PDF, 12 pages, free: <a href="/assets/The-Primer-Part-02-2026-09-13.pdf">The Primer, Part 2</a></p>

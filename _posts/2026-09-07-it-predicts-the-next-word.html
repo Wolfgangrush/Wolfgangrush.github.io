@@ -1,0 +1,193 @@
+---
+title: "It predicts the next word. That is the whole machine."
+description: "What a language model is, in plain words, and why it can invent a citation."
+---
+<p><em>The Primer, Part 1. First sent by email on 7 September 2026. The law and the vendors&rsquo; pages are as read then. The main duties under India&rsquo;s data protection Act start in May 2027.</em></p>
+<h3>TL;DR</h3>
+<ul>
+<li>A language model does one thing: given the text so far, it produces a probability for every possible next fragment, picks one, and repeats. <strong>That is the entire mechanism.</strong></li>
+<li><strong>It is not a database and it does not look anything up.</strong> When it produces a citation, it is producing something citation-<em>shaped</em>, not retrieving a record.</li>
+<li>OpenAI's own researchers published in September 2025 that hallucination is <strong>a natural statistical consequence of how these systems are trained and graded</strong> — not a defect awaiting a patch.</li>
+<li>India's data statute never says "artificial intelligence". It does not need to.</li>
+</ul>
+<hr />
+<h2>THE PRIMER — Part 1: What a language model actually is</h2>
+<p>Most of what a lawyer needs to know about artificial intelligence follows from one sentence. Before the sentence, though, the words in it have to mean something — so this issue defines every term it uses, as it uses it.</p>
+<p>Start with the name. A <em>model</em>, here, is simply a piece of software that has been tuned until it is good at one narrow task. A <em>language</em> model is one tuned to do this:</p>
+<blockquote>
+<p><strong>LANGUAGE MODEL</strong><br />
+A program that takes a stretch of text and produces, for every possible continuation, a number saying how likely that continuation is to come next. It then picks one and adds it on.<br />
+That is the entire specification. Nothing about truth, meaning, sources or intention is built into it.</p>
+</blockquote>
+<h3>Why would anyone build a next-word guesser?</h3>
+<p>This is the question that never gets answered, and everything else depends on the answer.</p>
+<p>Nobody set out to make a machine that guesses words. They set out to make a machine that could <em>use</em> language. The obstacle was never ambition — it was teaching. Language cannot be written down as a set of rules. Decades were spent trying: grammar rules, dictionaries, hand-coded exceptions. Those systems broke on the first sentence a real person actually said.</p>
+<p>Next-word prediction solved a <strong>teaching</strong> problem, not a language problem. Take any text ever written. Hide the last word. Ask the machine to guess it. You instantly know whether it was right, because the true answer was sitting there in the text all along.</p>
+<p><strong>No human has to mark the paper.</strong> That single property is the whole reason this approach won. The machine could be set an exam, and corrected, billions of times a day, against writing that already existed — with nobody supervising.</p>
+<p>And then came the part that surprised the people doing it. To guess the next word <em>well</em>, you cannot avoid absorbing almost everything else:</p>
+<blockquote>
+<p><strong>WHY GUESSING FORCES LEARNING</strong><br />
+<em>"The capital of France is ___"</em> — unguessable without the fact.<br />
+<em>"The accused was granted ___"</em> — unguessable without the grammar and the legal register.<br />
+<em>"She dropped the glass and it ___"</em> — unguessable without knowing something about how the world behaves.</p>
+</blockquote>
+<p>Facts, grammar, tone, register, the ordinary physics of objects — all of it had to be picked up along the way, because all of it is what determines the next word.</p>
+<p><strong>Prediction was never the goal. It was the only exercise anyone found that was cheap enough to repeat a trillion times — and repeating it dragged everything else along behind it. What you talk to is the side effect.</strong></p>
+<h3>What the machine is actually handling</h3>
+<p>Two more words, because the rest of this issue leans on them.</p>
+<blockquote>
+<p><strong>TOKEN</strong><br />
+The machine does not work in words. It works in <strong>tokens</strong> — small chunks of text, roughly three-quarters of a word on average. <em>"Petition"</em> may be one token; an unusual name may be three or four.<br />
+Where this issue says "word", it is choosing readability. The machine is handling tokens.</p>
+</blockquote>
+<blockquote>
+<p><strong>STRING</strong><br />
+A <strong>string</strong> is a piece of text treated purely as a sequence of characters — letters, digits, spaces, punctuation — with no meaning attached.<br />
+To the machine, <em>"AIR 1973 SC 1461"</em> is a string. So is <em>"AIR 1999 SC 8402"</em>. It has no way to ask whether either one corresponds to a judgment, because a string is all it ever had.</p>
+</blockquote>
+<p>With those in hand, the sentence at the top can be stated properly, and it is now a description rather than a slogan.</p>
+<p><strong>A language model predicts the next token.</strong> Give it some text. It produces a probability for every possible next token. It picks one. It appends it. Then it does the same thing again with the slightly longer text, and again, until it stops. What you read as an answer is that loop running a few hundred times.</p>
+<pre><code>the text so far  →  a probability for every possible next token
+                 →  pick one  →  append it  →  and again, a few hundred times</code></pre>
+<p><strong>There is no step in that loop where the system decides what is true.</strong> There is no step where it consults anything. There is only the next token, and then the next one.</p>
+<h3>Where the numbers came from</h3>
+<p>The system was shown an enormous quantity of text, and billions of internal numbers were adjusted, over and over, until its guesses about what came next got good.</p>
+<blockquote>
+<p><strong>PARAMETERS (also: weights)</strong><br />
+The adjustable numbers inside the model — billions of them. Each one is a dial. Together they decide, for any input, which token comes out.<br />
+<strong>Training</strong> is the process of nudging those dials: show it text, let it guess the next token, measure how wrong it was, adjust every dial a fraction in the direction that would have made it less wrong. Repeat, at enormous scale.</p>
+</blockquote>
+<p>When the training finished, the text was not kept. <strong>The parameters are all that remains.</strong> The model is those numbers and nothing else.</p>
+<p>This is why the question <em>"where did it get that from?"</em> usually has no answer. The honest reply is not that the source is hidden or hard to find. It is that the system never held a source in the first place.</p>
+<h3>Why it invents things — and why that is not a bug report</h3>
+<p>Every lawyer who has used one of these has watched it produce a case that does not exist, with a citation formatted perfectly.</p>
+<p>Here is what is happening. A real citation and an invented one are <strong>identical to the machine</strong> — both are simply strings of a familiar shape:</p>
+<div class="table-scroll"><table>
+<tbody>
+<tr>
+<td><code>Kesavananda Bharati v. State of Kerala, AIR 1973 SC 1461</code></td>
+<td><strong>a real judgment</strong></td>
+</tr>
+<tr>
+<td><code>Ratnaprabha Devi v. State of Vidarbha, AIR 1978 SC 3312</code></td>
+<td><strong>no such case — invented for this illustration</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Nothing in the mechanism distinguishes a string that corresponds to a judgment from one that merely follows the pattern of citations. <strong>There is no tell</strong> — which is why verification cannot be delegated to the tool that produced it.</p>
+<p>In September 2025, OpenAI published a paper by Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala and Edwin Zhang titled <strong>"Why Language Models Hallucinate."</strong> Its argument is that these errors are neither mysterious nor incidental.</p>
+<blockquote>
+<p><em>"Like students facing hard exam questions, large language models sometimes guess when uncertain, producing plausible yet incorrect statements instead of admitting uncertainty… We argue that language models hallucinate because the training and evaluation procedures reward guessing over acknowledging uncertainty… Hallucinations need not be mysterious — they originate simply as errors in binary classification."</em><br />
+— arXiv:2509.04664, 4 September 2025</p>
+</blockquote>
+<p><strong>First, the error is structural, not accidental.</strong> The paper's position is that <em>"if incorrect statements cannot be distinguished from facts, then hallucinations in pretrained language models will arise through natural statistical pressures."</em> Distinguishing a real citation from a citation-shaped string is exactly such a case.</p>
+<p><strong>Second, the way these systems are scored rewards guessing.</strong> Standard evaluations give no credit for <em>"I do not know."</em> In the authors' phrase, <em>"language models are optimized to be good test-takers, and guessing when uncertain improves test performance"</em> — precisely as a student sitting a paper with no negative marking will outscore one who leaves blanks.</p>
+<p>That is the part worth being blunt about: <strong>the confidence of the answer tells you nothing about its accuracy.</strong></p>
+<h3>The three things that follow, for practice</h3>
+<p><strong>1. "The AI said so" is not a source.</strong> It cannot be, because the system has no concept of a source. Anything it produces that matters must be verified against the actual instrument — the bare Act, the reported judgment, the notified rule.</p>
+<p><strong>2. The verification burden has not moved.</strong> It sits with the professional who signs, exactly as it did when the first draft came from a junior.</p>
+<p><strong>3. Fluency is not competence.</strong> Wrong output arrives in the same confident register as right output. There is no tremor in the voice. The paper above explains precisely why you should not expect one.</p>
+<h3>And the legal turn — where this series is going</h3>
+<p><strong>The Digital Personal Data Protection Act, 2023 does not use the words "artificial intelligence."</strong> Neither do the Rules made under it. India's AI Governance Guidelines, released on 5 November 2025, are expressly a reference framework rather than a compliance requirement.</p>
+<p>The conclusion most people draw is that nothing binds them yet.</p>
+<p>The conclusion the drafting supports is different. <strong>The Act does not regulate AI as a technology. It regulates processing.</strong> And every stage of what you have just read is processing: the text the system was trained on, the text you type into it, the text it keeps in order to be useful to you next time.</p>
+<p>Which is why this series starts at the machine rather than at the statute. You cannot apply a processing statute to a system until you know, concretely, what the system does with the material it is given.</p>
+<hr />
+<h3>INDIA DESK</h3>
+<p><strong>There is no automated-decision provision, and the absence is precise.</strong> Read the Act itself:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>In the full text of the DPDP Act, 2023</th>
+<th>Occurrences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"automated"</td>
+<td><strong>3</strong> — all three in the definitions: ss. 2(b), 2(h), 2(x)</td>
+</tr>
+<tr>
+<td>"automatically"</td>
+<td>1 — inside the definition of "automated"</td>
+</tr>
+<tr>
+<td>"profiling"</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>"solely"</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>"significantly affects"</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>"automated decision"</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>"human intervention"</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The entire Article 22 vocabulary is absent from the Act. There is no Indian equivalent of the GDPR's right <em>"not to be subject to a decision based solely on automated processing,"</em> and no right to be told the logic of a decision. If a client's system refuses a loan, declines a claim or filters a candidate, the individual's handles under the Indian statute are the ordinary ones — notice, consent, purpose limitation, correction, erasure, grievance. <strong>The output being machine-made adds nothing to their position.</strong></p>
+<p><strong>The binding AI rules are not in the data statute.</strong> The Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026 were notified on 10 February 2026 and came into force on 20 February 2026. They introduce a regime for "synthetically generated information": labelling obligations for AI-generated visual and audio content, and a takedown window cut from thirty-six hours to three. They bind intermediaries — and reach platforms that enable the creation of synthetic content. <strong>These are in force now</strong>, while the substantive DPDP obligations are not.</p>
+<hr />
+<h3>GLOBAL — DATA PROTECTION &amp; AI GOVERNANCE</h3>
+<p><strong>A European regulator has already held that an AI model is not automatically anonymous.</strong> In Opinion 28/2024, adopted 17 December 2024, the European Data Protection Board considered when an AI model trained on personal data can be treated as anonymous, and concluded that it cannot be assumed — it must be assessed case by case. The Board accepted that although these models are not designed to produce personal data, such data may nonetheless be <strong>embedded in the model's parameters as mathematical objects</strong>.</p>
+<p>Read that against the section above. The parameters are all the model keeps. If personal data can survive inside them, then <em>"we deleted the training data"</em> is not the end of the analysis.</p>
+<p><em>We come back to this properly in a later part of this series.</em></p>
+<hr />
+<h3>RUNNING CLOCK — computed 7 September 2026</h3>
+<p><em>The distances below are as at the date of this line and nowhere else in this issue. Everything above is stated in absolute dates so that it reads correctly whenever you open it.</em></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>What it is</th>
+<th>Distance from 7 Sep 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 Nov 2025</td>
+<td>India AI Governance Guidelines released</td>
+<td>306 days ago</td>
+</tr>
+<tr>
+<td>13 Nov 2025</td>
+<td>DPDP Rules, 2025 notified</td>
+<td>298 days ago</td>
+</tr>
+<tr>
+<td><strong>20 Feb 2026</strong></td>
+<td><strong>IT Amendment Rules, 2026 in force — SGI labelling + 3-hour takedown</strong></td>
+<td><strong>199 days ago — in force</strong></td>
+</tr>
+<tr>
+<td><strong>13 Nov 2026</strong></td>
+<td><strong>Rule 4 / s.6(9) — Consent-Manager registration commences</strong></td>
+<td><strong>67 days</strong></td>
+</tr>
+<tr>
+<td>2 Dec 2026</td>
+<td>EU AI Act Art 50(2) transitional relief expires</td>
+<td>86 days</td>
+</tr>
+<tr>
+<td><strong>13 May 2027</strong></td>
+<td><strong>s.16 + Rule 15, and the substantive package</strong></td>
+<td><strong>248 days</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3>PRACTITIONER'S VERDICT</h3>
+<blockquote>
+<p><strong>What to tell a client this week.</strong> If they are relying on one of these systems for anything that reaches a client, a court or a regulator, the question to ask is not <em>"is it accurate?"</em> — it is <em>"who checks it, and what do they check it against?"</em> There is no configuration, no prompt and no subscription tier that makes the output self-verifying, and the people who build these systems have published the reason why. If the answer is that the tool is trusted because it sounds right, that is not a workflow, it is an exposure. And if they tell you no Indian law applies yet because there is no AI statute — they are right about the statute and wrong about the exposure. <strong>The data law does not need to name the technology to reach it.</strong></p>
+</blockquote>
+<hr />
+<p>This paper as a PDF, 8 pages, free: <a href="/assets/The-Primer-Part-01-2026-09-07.pdf">The Primer, Part 1</a></p>

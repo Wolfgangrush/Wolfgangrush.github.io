@@ -1,0 +1,229 @@
+---
+title: "What “delete” actually deletes."
+description: "You deleted the conversation, and the product still knows what was in it. The four places it keeps what you said."
+---
+<p><em>The Primer, Part 3. First sent by email on 20 September 2026. The law and the vendors&rsquo; pages are as read then. The main duties under India&rsquo;s data protection Act start in May 2027.</em></p>
+<p><em>You deleted the conversation. The product still knows what was in it. This issue is about where that knowledge lives, and why "delete" means something different in each place.</em></p>
+<p><strong>Where we've been</strong></p>
+<ul>
+<li><strong>Part 1 — It predicts the next word. That is the whole machine.</strong> A language model guesses the next word, then does it again. There is no step in that loop where it consults a source. → <a href="https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/">https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/</a></li>
+<li><strong>Part 2 — Where your draft actually goes.</strong> Which account you were logged into decides whether your text is used for training, and whether any processor relationship exists at all. → <a href="https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/">https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/</a></li>
+</ul>
+<p><strong>This issue assumes you know nothing about how these systems work.</strong> Every term is explained before it is used.</p>
+<hr />
+<h2>Start here</h2>
+<p>After Part 2, you did the careful thing. You found the conversation where you had pasted three paragraphs of a draft (the client's name, the disputed sum, the argument) and you deleted it.</p>
+<p>Two weeks later you open a fresh chat and ask something unrelated. The answer arrives already knowing what kind of matter you are working on.</p>
+<p>That is not a malfunction. One vendor gives its own example of exactly this behaviour: hand it a task, it says, and <em>"it already knows who that is and how they like updates written."</em></p>
+<p><strong>You deleted the conversation. How does it still know?</strong></p>
+<p>Because the thing that remembers is neither the conversation nor the model. It is a <strong>third record</strong>: a note the product wrote about you while you were talking. That note has its own delete button. Deleting the conversation does not press it. Both of the two major vendors say so in terms, and they are quoted below.</p>
+<p>So "delete my chat" and "delete my data" are two different requests. This issue explains why, and what each one actually reaches.</p>
+<hr />
+<h2>What Part 2 left open</h2>
+<p>Part 2 used two nouns and kept them strictly apart.</p>
+<p><strong>THE MODEL</strong> is the next-word predictor from Part 1. <strong>It holds nothing.</strong> It reads what it is handed, produces an answer, and keeps no record of you.</p>
+<p><strong>THE PRODUCT</strong> is what you log into and pay for: ChatGPT, Claude, Gemini. The model is one component inside it.</p>
+<p>Part 2 ended on a consequence of that split. If the model keeps nothing, then <strong>everything that looks like memory is built by the product, outside the model.</strong> The history you can scroll back through. The fact that it knows your job. The document you uploaded last month.</p>
+<p>Part 3 opens that box. To do it, one more term is needed.</p>
+<hr />
+<h2>One new term: the context window</h2>
+<p><strong>THE CONTEXT WINDOW</strong> is the text the model is given for a single reply. It is the only thing the model can see. <strong>Anything inside the window exists for the model. Anything outside it does not.</strong></p>
+<p>The developer documentation calls it <em>"a 'working memory' for the model"</em>. Here is the fact most people never hear. The model does not follow your conversation as it goes along. <strong>Each time you press enter, the product sends the model the conversation again — as much of it as still fits in the window — and the model reads it as though for the first time.</strong></p>
+<blockquote>
+<p>"The Messages API is <strong>stateless</strong>, which means that you always send the full conversational history to the API."<br />
+— Anthropic, <em>Working with the Messages API</em></p>
+</blockquote>
+<h3>What <em>stateless</em> means, one turn at a time</h3>
+<p><em>Stateless</em> means it carries nothing over from one request to the next. Nothing at all. It is worth walking through an ordinary exchange slowly, because everything else in this issue follows from it.</p>
+<p><strong>Your first message.</strong> You type a question and attach a photograph of a document. The product sends the model that question and that image together. The model reads them, writes its answer, and stops. It now retains nothing — not your question, not the image, not the answer it has just given you.</p>
+<p><strong>Your second message.</strong> You type three words: <em>"and the deadline?"</em> On their own those three words mean nothing to anybody. So the product does not send them on their own. It sends your first message, the image, the model's first answer, and then your three words — the whole pile, again, in order. The model reads all of it as though it had never seen any of it before, and answers.</p>
+<p><strong>Your tenth message.</strong> The same thing happens, except that the pile now holds nine earlier exchanges. Every turn re-sends what came before it, and the pile gets longer every time — until it gets too long, which is the next thing to understand.</p>
+<p>Products differ in how an attachment is carried forward — the file itself, a text extraction of it, or nothing once it has been read. The principle does not differ: whatever the model is to know on this turn, the product has to put in front of it again on this turn.</p>
+<p>That pile has a name. It is the <strong>transcript</strong>: the written record of the conversation so far — your messages and the model's replies, in the order they were written, together with anything you attached. It is what you are looking at when you scroll up, and the developer documentation describes the same pile from the machine's side: each turn's input <em>"contains all previous conversation history plus the current user message"</em>.</p>
+<p><strong>So what feels like the machine remembering you is the product handing it the transcript again, every single time.</strong></p>
+<h3>And this is where length starts to cost you</h3>
+<p>The window is finite. Keep a conversation going long enough and the transcript stops fitting, and something has to give. There are two ways products deal with that, and both matter to a lawyer.</p>
+<p><strong>One — the oldest turns may simply be dropped.</strong> Anthropic says of its own chat interface that it <em>"can also manage the context window on a rolling 'first in, first out' basis."</em> First in, first out means the beginning of your conversation falls off the front.</p>
+<p><strong>Two — the older stretch is replaced by a summary of itself.</strong> The trade name for this is <strong>compaction</strong>:</p>
+<blockquote>
+<p>"…as a conversation grows, response quality degrades, so compaction <strong>replaces older content with a concise summary</strong>."<br />
+— Anthropic, <em>Compaction</em></p>
+</blockquote>
+<p>Read that twice. What reaches the model after compaction is not what you wrote. It is a machine-written précis of what you wrote, made without your sight of it, and your original words are gone from the window.</p>
+<h3>Context rot</h3>
+<p>There is a second effect, and it begins long before the window is anywhere near full: performance does not hold steady as the input grows. The vendor's own documentation states it as a known property, and names it.</p>
+<blockquote>
+<p>"<strong>More context isn't automatically better. As token count grows, accuracy and recall degrade, a phenomenon known as context rot.</strong>"<br />
+— Anthropic, <em>Context windows</em></p>
+</blockquote>
+<p>The measurement behind that is public: a July 2025 study of eighteen models across the Anthropic, OpenAI, Google and Alibaba families found that <em>"models do not use their context uniformly; instead, their performance grows increasingly unreliable as input length grows"</em> (Kelly Hong, Anton Troynikov and Jeff Huber, <em>Context Rot: How Increasing Input Tokens Impacts LLM Performance</em>, Chroma, 14 July 2025).</p>
+<p><strong>Put those together and the working rule writes itself.</strong> A very long chat is not a better-informed assistant. It is a longer document, re-read from scratch every turn, with its earliest parts the first to be dropped or summarised away. A fact you gave it in the first ten minutes may not be in front of it an hour later — and nothing on the screen will tell you it has gone. <strong>If it matters, put it in the message you are sending now. Do not rely on its having been said earlier.</strong></p>
+<hr />
+<p>That also gives a clean way to ask the whole question of this issue. If the model itself keeps nothing between turns, <strong>"what does it remember about me?" really means: what does the product choose to put into the window, and where does it keep that material between times?</strong></p>
+<hr />
+<h2>The four places the product keeps what you said</h2>
+<p>There are four, and each one is a separate record with its own controls.</p>
+<p><strong>One — the conversation history.</strong> The transcript described above — your messages and its replies, kept in order. The product stores it so that you can scroll back through it, and re-sends it to the model each time you continue that conversation.</p>
+<p><strong>Two — the memory.</strong> This is the one that surprises people. <strong>It is not your words. It is the product's notes about you</strong>, written while you talk and fed into future conversations. One vendor calls its version a <em>memory summary</em> — <em>"a high-level view of information that ChatGPT may use to personalize responses"</em>. Another saves memory <em>"as a set of individual topics as you chat"</em> and lists what it keeps, including <em>"Your role, projects, and professional context"</em> and <em>"The people and places in your work and life"</em>. For a lawyer, the people in your work are your clients.</p>
+<p>Two further details from the vendors' own pages matter here:</p>
+<ul>
+<li><strong>It may be on without anyone switching it on.</strong> One vendor states that memory <em>"is on by default for Free, Pro, and Max plans"</em>, and off by default on its business plans until an owner enables it.</li>
+<li><strong>The page that shows your memory does not show all of it.</strong> The other vendor puts the question to itself — <em>"Does the memory summary include everything ChatGPT remembers?"</em> — and answers: <em>"No. The summary is a high-level view and may omit details that are less relevant, unsuitable for the summary, or derived from sources that are not displayed individually."</em> Its advice: <em>"You can also ask ChatGPT what it remembers about you."</em></li>
+</ul>
+<p><strong>Three — search across your past chats.</strong> Some products can look through your old conversations and copy the relevant parts into the window before the model sees your question. One vendor says these searches <em>"use Retrieval-Augmented Generation (RAG)"</em>. <strong>Retrieval</strong> simply means: search a store of material, pick out what looks relevant, paste it into the window. <em>(How that search actually works is a later part of this series.)</em></p>
+<p><strong>Four — files and connected apps.</strong> Documents you uploaded, project files, and connectors into a mailbox or a drive. One vendor lists the sources its memory may draw on: <em>"past chats"</em>, <em>"saved memories"</em>, <em>"custom instructions"</em>, <em>"files in Library"</em> and <em>"content from connected apps, such as Gmail"</em>.</p>
+<p><strong>And there is a fifth store that is not yours at all:</strong> the copies the vendor keeps for its own reasons, such as safety review, feedback, and legal obligations. You have no delete button for that one. It is covered below.</p>
+<hr />
+<h2>The sentence both vendors publish</h2>
+<p>Here is the point on which "delete my chat" and "delete my data" come apart, in each vendor's own words.</p>
+<blockquote>
+<p>"When a conversation expires or is deleted, <strong>related memory entries generated from it won't be removed</strong>, but you can delete individual memories at any time."<br />
+— Claude Help Center, <em>Use Claude's chat search and memory to build on previous context</em></p>
+</blockquote>
+<blockquote>
+<p>"<strong>Saved memories are stored separately from chat history. Deleting the original chat does not automatically delete a separate saved memory.</strong>"<br />
+— OpenAI Help Center, <em>Memory in ChatGPT</em></p>
+</blockquote>
+<p>It also runs in the other direction. Delete the memory and the chat survives: the same vendor explains that deleting a saved memory <em>"prevents it from being used in future personalization, but it does not remove mentions of that information from past conversations."</em></p>
+<p>And OpenAI's own instruction for removing something completely is a list, not a button:</p>
+<blockquote>
+<p>"To remove information saved as a memory, <strong>delete the saved memory and the chat where you first shared it. Also remove the information from any other sources where it appears</strong>: the memory summary; saved memories; regular and archived chats; files in Library; connected apps."<br />
+— OpenAI Help Center, <em>Memory in ChatGPT</em></p>
+</blockquote>
+<p><strong>Not every product is built this way.</strong> Google's page says the opposite for its own memory feature, which works by referencing your saved chats: <em>"To stop Gemini from personalizing your experience using info from a past chat, delete that chat."</em></p>
+<p><strong>Same button, different consequence, depending on how the product was built.</strong> That is the first reason deletion is contested rather than simple.</p>
+<hr />
+<h2>What each button actually reaches</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>You press</th>
+<th>What goes</th>
+<th>What can stay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Delete a conversation</strong> — ChatGPT, personal plans</td>
+<td><em>"OpenAI schedules it for permanent deletion from its systems within 30 days"</em>, and <em>"You cannot restore a deleted chat in ChatGPT or through OpenAI Support"</em></td>
+<td>Memories created from it. Deletion can take longer <em>"if OpenAI must retain it longer for security or legal obligations"</em></td>
+</tr>
+<tr>
+<td><strong>Delete a conversation</strong> — Claude Free, Pro, Max</td>
+<td><em>"Removed from your chat history immediately"</em>; <em>"Deleted from our back-end storage systems within 30 days"</em></td>
+<td>Memory entries generated from it; if the chat was flagged, <em>"inputs and outputs for up to 2 years and trust and safety classification scores for up to 7 years"</em></td>
+</tr>
+<tr>
+<td><strong>Delete a memory</strong> — ChatGPT</td>
+<td>The saved memory</td>
+<td><em>"OpenAI may retain logs of deleted saved memories for up to 30 days for safety and debugging purposes"</em>; and mentions of it inside past conversations</td>
+</tr>
+<tr>
+<td><strong>Pause memory</strong> — Claude</td>
+<td><strong>Nothing.</strong> <em>"Claude keeps its existing memory"</em></td>
+<td>Everything</td>
+</tr>
+<tr>
+<td><strong>Delete and turn off memory</strong> — ChatGPT</td>
+<td><em>"the remembered information shown in the summary"</em></td>
+<td>Your past chats — <em>"It does not delete past chats"</em> — from which <em>"ChatGPT may create new remembered information"</em> if memory is turned back on</td>
+</tr>
+<tr>
+<td><strong>Delete your activity</strong> — Gemini</td>
+<td>Your chats</td>
+<td><em>"Chats reviewed by human reviewers … are not deleted when you delete your activity. Instead, they are retained for up to three years."</em></td>
+</tr>
+<tr>
+<td><strong>Temporary or incognito chat</strong></td>
+<td>Not saved to your history; <em>"Temporary chats do not create or update memories"</em></td>
+<td><strong>A copy is kept anyway.</strong> OpenAI: <em>"may keep a copy of a temporary chat for up to 30 days for safety purposes"</em>. Google: <em>"retained with your account for 72 hours"</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Every line of this table was read first-hand and re-read on <strong>20 September 2026</strong>, the day this issue went out: OpenAI Help Centre, "Memory in ChatGPT" and "Chat and file retention policies in ChatGPT" and "Temporary chat in ChatGPT"; Anthropic Privacy Centre, "How long do you store my data?"; Claude Help Center, "Use Claude's chat search and memory…"; Google, Gemini Apps Privacy Hub (last updated 10 August 2026).</em> <strong>These pages change. Check them before relying on this table.</strong></p>
+<blockquote>
+<h3>That last sentence is not boilerplate. Here is what happened to this issue.</h3>
+<p>This issue was drafted on <strong>17 September 2026</strong> and every vendor quotation in it was read first-hand that day. It was checked again before publication on <strong>20 September 2026</strong>.</p>
+<p>In those three days, <strong>OpenAI rewrote its memory help page.</strong> When the page was opened at <strong>16:51 IST on 20 September 2026</strong> it carried the line <em>"Updated: 13 hours ago"</em> — placing the rewrite in the early hours of that same morning. The article had also been renamed, from <em>Memory FAQ</em> to <em>Memory in ChatGPT</em>.</p>
+<p><strong>Nine sentences that had been quoted from it on 17 September were no longer on the page.</strong> Gone with them: the "notepad" metaphor for saved memories, the instruction to <em>"delete every source where it appears"</em>, and the admission that the summary page <em>"will not include everything that ChatGPT remembers based on your chats"</em>.</p>
+<p><strong>Every one of those points still survives on the new page, in new words</strong> — and on two of them the new page is blunter than the old one. That is why this issue reads as it does: the quotations above are the ones live on 20 September 2026, not the ones drafted three days earlier.</p>
+<p><strong>The practical lesson is the one worth carrying.</strong> A vendor help page is not a statute. It is not dated in the way a gazette is, it is not versioned where you can see it, and no one tells you when it changes. <strong>If you are advising a client on what a product does with their data, a screenshot with a date on it is worth more than a link</strong> — because the link will keep resolving long after the sentence you relied on has gone.</p>
+<p>One correction, not merely a rewording, came out of that re-check, and it is in the table above. On 17 September the position recorded for a temporary chat was that it is deleted after thirty days. The live pages on 20 September say OpenAI <em>"may keep a copy of a temporary chat for up to 30 days for safety purposes."</em> <strong>Kept, not deleted.</strong> If you took the earlier reading from anywhere, take this one instead.</p>
+</blockquote>
+<hr />
+<h2>Why deletion is contested rather than simple</h2>
+<p><strong>Reason one: there is no single copy.</strong> The conversation, the memory, the search across past chats, the files and connectors are separate records. Each has its own control, and pressing one does not press the others.</p>
+<p><strong>Reason two: the memory is not your words.</strong> It is what the product concluded about you. A request framed as <em>"delete what I gave you"</em> does not obviously reach <em>"what you wrote down about me"</em>, and, as the next section shows, the law does not answer that the same way everywhere.</p>
+<p><strong>Reason three: other duties outrank the button.</strong> All three vendors reserve copies they keep for themselves: for safety review, for feedback, or for legal obligations. One says it may retain chats <em>"as required by law, to resolve disputes, or as necessary to combat violations of our Usage Policy."</em></p>
+<p>That last reservation is not theoretical. <strong>In 2025, for a little over four months, a chat deleted on a personal ChatGPT account was not actually deleted: it was kept under a court order.</strong> On 13 May 2025, Magistrate Judge Ona T. Wang made an order in <em>In re: OpenAI, Inc., Copyright Infringement Litigation</em>, No. 25-md-3143 (SHS)(OTW) (S.D.N.Y.) — the consolidated copyright proceeding — on the docket of the newspaper's own action, <em>The New York Times Company v. Microsoft Corporation et al.</em>, No. 23-cv-11195. It directed OpenAI <em>"to preserve and segregate all output log data that would otherwise be deleted on a going forward basis until further order of the Court"</em>, and it said so expressly of data that would be deleted <em>"at a user's request or because of 'numerous privacy laws and regulations' that might require OpenAI to do so."</em> In OpenAI's own description, the demand was <em>"that we retain even deleted ChatGPT chats"</em>. On 9 October 2025 the court released OpenAI from that obligation going forward, and OpenAI states that its obligations <em>"ended on September 26, 2025"</em>. The same page says it <em>"will securely store limited historical April–September 2025 user data."</em> The litigation is continuing, and nothing further about it is stated here.</p>
+<p><strong>And one copy no button reaches: the model itself.</strong> Part 2 explained why training cannot simply be reversed. Anthropic's retention page puts the consequence plainly: even after you opt out or delete, <em>"Your data will still be included in model training runs that are already in progress, or in models that have been trained."</em></p>
+<hr />
+<h2>Where the law grips: three laws, three different objects</h2>
+<p>Every right to erasure has to say <strong>what</strong> it erases. The three regimes lawyers most often meet answer that question in different words, and a memory (a note the product wrote about someone) sits exactly on the line between them.</p>
+<h3>Europe: data <em>concerning</em> the person</h3>
+<blockquote>
+<p>"The data subject shall have the right to obtain from the controller the erasure of personal data <strong>concerning him or her</strong> without undue delay…"<br />
+— Article 17(1), GDPR</p>
+</blockquote>
+<p><em>Concerning</em> is not limited to what the person supplied. A note a product wrote about someone is data concerning them.</p>
+<p>Europe also states the limits, in the same article. Erasure does not apply where processing is necessary <em>"for compliance with a legal obligation which requires processing by Union or Member State law"</em> (Article 17(3)(b)), or <em>"for the establishment, exercise or defence of legal claims"</em> (Article 17(3)(e)). Keeping material for a pending dispute is the obvious case of the second.</p>
+<h3>California: information collected <em>from</em> the consumer</h3>
+<blockquote>
+<p>"A consumer shall have the right to request that a business delete any personal information about the consumer <strong>which the business has collected from the consumer</strong>."<br />
+— California Civil Code §1798.105(a)</p>
+</blockquote>
+<p>The statute separately treats <em>"Inferences drawn … to create a profile about a consumer"</em> as personal information (§1798.140(v)(1)(K)). In <strong>Opinion No. 20-303 (10 March 2022)</strong>, California's Attorney General held that inferences a business generates internally must be <strong>disclosed</strong> on request, reasoning that the law gives consumers <em>"the right to receive all information collected 'about' the consumer, not just information collected from the consumer."</em></p>
+<p><strong>Read the two rights side by side.</strong> The right to know reaches information <em>about</em> you. The right to delete reaches information collected <em>from</em> you. The opinion decided the first. It did not decide whether a deletion request reaches a profile the business wrote, and the statute uses different words for the two.</p>
+<h3>India: <em>her</em> personal data, processed on consent</h3>
+<blockquote>
+<p>"A Data Principal shall have the right to correction, completion, updating and erasure of <strong>her personal data for the processing of which she has previously given consent</strong>…"<br />
+— Section 12(1), Digital Personal Data Protection Act, 2023</p>
+</blockquote>
+<p>"Personal data" is defined in s.2(t) as <em>"any data <strong>about</strong> an individual who is identifiable by or in relation to such data"</em>: <em>about</em>, like California's right to know, not <em>from</em>. On that definition, a note a product wrote about a person is her personal data.</p>
+<p>The duty on receiving the request, in s.12(3), has two exceptions: the Data Fiduciary <em>"shall erase her personal data <strong>unless retention of the same is necessary for the specified purpose or for compliance with any law for the time being in force</strong>."</em></p>
+<p><strong>The Act never mentions derived information.</strong> The words <em>infer</em>, <em>derived</em> and <em>memory</em> appear nowhere in the Act, and <em>infer</em> and <em>derived</em> appear nowhere in the Rules. So the open question is not whether the note is her personal data. It is whether that note is her personal data <em>"for the processing of which she has previously given consent"</em>, and the text leaves that to be argued.</p>
+<hr />
+<h2>What to do next</h2>
+<p><strong>Three things for yourself, this week.</strong></p>
+<ol type="1">
+<li><strong>Read what the product has already written about you.</strong> ChatGPT: Settings → Personalization → Memory. Claude: Settings → Memory. Read it the way you would read a file note somebody else made about a meeting you were in — not "is this flattering" but "is this accurate, and who can see it now". On ChatGPT, ask it directly in a chat as well — the vendor answers its own question <em>"Does the memory summary include everything ChatGPT remembers?"</em> with <em>"No"</em>, and suggests: <em>"You can also ask ChatGPT what it remembers about you."</em></li>
+<li><strong>Delete in both directions, not one.</strong> The memory entry <em>and</em> the conversation it was written from. Then the archived chats, the uploaded files, and any connected mailbox or drive. Pressing one of these does not press the others — which is why the vendor's own instruction for removing something completely names five places: <em>"the memory summary; saved memories; regular and archived chats; files in Library; connected apps."</em></li>
+<li><strong>Know the difference between pausing and deleting.</strong> Pausing memory keeps everything already written. Turning memory off and clearing it can still leave behind the chats from which new memories will be rebuilt the moment it is switched back on.</li>
+</ol>
+<p><strong>Three things about how you use it at all.</strong></p>
+<ol start="4" type="1">
+<li><strong>For anything touching a client on a personal account, use a temporary or incognito chat</strong> — and read "temporary" as <em>"not kept in your history"</em>, not as <em>"not kept"</em>. One vendor says it <em>"may keep a copy of a temporary chat for up to 30 days for safety purposes"</em>; the other retains it <em>"with your account for 72 hours"</em>. A temporary chat creates no memory. It is not a shredder.</li>
+<li><strong>Do not let one chat run long on a matter that matters.</strong> For the reasons set out in the context-window section above, a long conversation may be truncated or summarised before the model sees your next message, and reliability falls as it lengthens either way. Start a fresh chat and restate the facts that count. Restating is cheap; assuming it still holds them is not.</li>
+<li><strong>Treat "delete" as a request with a timetable, not an event.</strong> Roughly thirty days as standard. Years, where a conversation was flagged or human-reviewed. And, in principle, for as long as a court says so.</li>
+</ol>
+<p><strong>Two things before a client ships a product that remembers its users.</strong></p>
+<ol start="7" type="1">
+<li><strong>Make them map every copy before you draft a line of the privacy policy.</strong> Where does each copy live — the transcript, the derived notes, the search index over past conversations, the uploaded files, the server logs? Which of those does a deletion request actually reach today, as the thing is built? What must be kept anyway, and under which law? And who answers the user who writes in and says <em>"I deleted that"</em>?</li>
+<li><strong>Then check that the promise matches the plumbing.</strong> A deletion promise the architecture cannot keep is not a drafting problem to be tidied up in the terms. It is a build problem that the terms will eventually expose — and from May 2027 in India, Rule 8(3) fixes part of the answer whatever the interface says.</li>
+</ol>
+<p><strong>If you have come in at Part 3</strong>, the two issues before it are free, need no account, and take about ten minutes each:</p>
+<ul>
+<li><strong>Part 1 — It predicts the next word. That is the whole machine.</strong> What a language model actually does, and why it invents things. → <a href="https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/">https://buttondown.com/the_desk/archive/it-predicts-the-next-word-that-is-the-whole/</a></li>
+<li><strong>Part 2 — Where your draft actually goes.</strong> Which account you were logged into decides whether your text is used for training, and whether any processor relationship exists at all. → <a href="https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/">https://buttondown.com/the_desk/archive/where-your-draft-actually-goes/</a></li>
+</ul>
+<hr />
+<h2>India Desk</h2>
+<p><strong>From May 2027, the Rules themselves put a floor under deletion.</strong> Rule 8(3) of the Digital Personal Data Protection Rules, 2025 requires a Data Fiduciary to retain, <em>"in respect of any processing of personal data undertaken by it or on its behalf by a Data Processor, such personal data, associated traffic data and other logs of the processing for a minimum period of one year from the date of such processing, for the purposes as specified in the Seventh Schedule"</em>, and only then to cause them to be erased.</p>
+<p>The Rules' own illustration makes the point directly. After an e-book sale, the platform <em>"must retain the order details, personal data, and logs of the processing … for at least one year from the date of the transaction, <strong>even if X deletes her account</strong>."</em> A second illustration carries it down the chain: a company using a cloud provider as its processor must ensure the provider <em>"also retains the data and associated logs for at least one year before erasure."</em></p>
+<p>Three things follow for anyone advising on a product that remembers.</p>
+<ul>
+<li><strong>The purposes are the State's.</strong> The Seventh Schedule lists uses by the State and its instrumentalities, including <em>"in the interest of sovereignty and integrity of India or security of the State"</em>. The year-long floor is kept for those State purposes. It is not a general licence for the business to go on using the data.</li>
+<li><strong>It meets s.12(3) at its second exception.</strong> A request to erase under s.12(3) yields where retention is necessary <em>"for compliance with any law for the time being in force"</em>. Rule 8(3) is such a requirement for the logs and data it covers.</li>
+<li><strong>So the honest answer to an Indian user who deletes their account may well be: held for a year for the purposes the Rules specify, then erased.</strong> A product that promises "instant, permanent deletion" to Indian users from May 2027 will need to reconcile that promise with Rule 8(3). Rule 8 is among the provisions that commence eighteen months after the Rules were published on 13 November 2025.</li>
+</ul>
+<hr />
+<h2>Global: one word decides the reach</h2>
+<p><strong>Europe erases what <em>concerns</em> you. California deletes what was collected <em>from</em> you, while letting you know what is held <em>about</em> you. India erases <em>your</em> data processed on your consent, with personal data defined as data <em>about</em> you.</strong></p>
+<p>Memory features are, by design, machines for turning what a person said into what a product concludes about them. The more a product remembers, the more of what it holds is derived rather than supplied. <strong>Which of those words a statute chose, concerning, from or about, decides how much of that derived record a deletion request can reach.</strong></p>
+<hr />
+<h2>PRACTITIONER'S VERDICT</h2>
+<blockquote>
+<p><strong>What to tell a colleague this week.</strong> Deleting the conversation is not deleting what the product learned from it. On both of the two major products, the memory is a separate record with its own delete control, and each vendor says so in terms. So the check has three steps: read the memory page, delete the memory <em>and</em> the conversation, and use a temporary chat for anything you would not want written down about you — remembering that a temporary chat is not kept in your history but a copy may be kept anyway. Then remember what no button reaches: copies held for safety review, for feedback, under a court order, and, once training has happened, the model itself. <strong>For clients building these products, the question is not whether they offer deletion. It is what their deletion reaches, what it cannot reach, and whether their users have been told the difference.</strong> In India, from May 2027, part of that answer is fixed by Rule 8(3): a year's retention of logs, whatever the user presses.</p>
+</blockquote>
+<hr />
+<p>This paper as a PDF, 14 pages, free: <a href="/assets/The-Primer-Part-03-2026-09-20.pdf">The Primer, Part 3</a></p>

@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="section post">
+<p class="issue-meta">{{ page.date | date: "%-d %B %Y" }}</p>
+<h1>{{ page.title }}</h1>
+{{ content }}
+<p class="muted small">General information, not legal advice.
+<a class="link" href="{{ '/blog/' | relative_url }}">All posts</a></p>
+</article>
